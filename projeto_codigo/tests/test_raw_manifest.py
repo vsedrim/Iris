@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import cv2
@@ -168,6 +169,42 @@ def test_excluded_unverified_image_does_not_change_retained_label_status(
     assert dataset.metadata["clinical_label_status"] == "verified_dm2_control"
     assert dataset.metadata["diagnosis_sources"] == ["clinical_record"]
     assert dataset.diagnosis_verified.tolist() == [True, True]
+
+
+def test_raw_manifest_excludes_repeated_image_files(tmp_path: Path) -> None:
+    cv2.imwrite(str(tmp_path / "control.png"), synthetic_eye(34)[..., ::-1])
+    cv2.imwrite(str(tmp_path / "dm2.png"), synthetic_eye(42)[..., ::-1])
+    (tmp_path / "copy.png").write_bytes((tmp_path / "control.png").read_bytes())
+    manifest = pd.concat(
+        [
+            base_manifest(),
+            pd.DataFrame(
+                {
+                    "sample_id": ["copy-under-another-person"],
+                    "image_path": ["copy.png"],
+                    "person_id": ["person-copy"],
+                    "label": [0],
+                    "eye": ["L"],
+                    "diagnosis_source": ["clinical_record"],
+                    "diagnosis_verified": [True],
+                }
+            ),
+        ],
+        ignore_index=True,
+    )
+    path = tmp_path / "manifest.csv"
+    manifest.to_csv(path, index=False)
+
+    dataset = prepare_raw_manifest(path, tmp_path / "output")
+
+    exclusions = json.loads((tmp_path / "output" / "exclusions.json").read_text())
+    measured = pd.read_csv(tmp_path / "output" / "segmentation.csv")
+    assert dataset.sample_ids.tolist() == ["control-left", "dm2-left"]
+    assert dataset.metadata["duplicate_image_count"] == 1
+    assert [item["sample_id"] for item in exclusions] == ["copy-under-another-person"]
+    assert "identical to that of sample control-left" in exclusions[0]["reason"]
+    assert measured["accepted"].tolist() == [True, True, False]
+    assert measured.loc[:1, "iris_radius"].between(80, 100).all()
 
 
 def test_raw_manifest_rejects_non_finite_clinical_measurement(tmp_path: Path) -> None:

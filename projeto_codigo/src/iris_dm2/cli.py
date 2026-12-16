@@ -8,6 +8,8 @@ from iris_dm2.data import prepare_legacy_archive
 from iris_dm2.evaluation import MODEL_NAMES, run_classical_evaluation
 from iris_dm2.features import FEATURE_GROUPS, PHOTOMETRIC_VARIANTS, extract_and_save_variants
 from iris_dm2.preprocessing import prepare_raw_manifest
+from iris_dm2.quality import curate_manifest
+from iris_dm2.segmentation import DEFAULT_IRIS_RADIUS_RANGE
 
 
 def prepare_command(args: argparse.Namespace) -> None:
@@ -28,8 +30,18 @@ def prepare_command(args: argparse.Namespace) -> None:
 
 
 def preprocess_command(args: argparse.Namespace) -> None:
-    dataset = prepare_raw_manifest(args.manifest, args.output)
+    dataset = prepare_raw_manifest(args.manifest, args.output, tuple(args.iris_radius_range))
     print(f"Preprocessed {len(dataset.images)} raw images in {args.output}")
+
+
+def curate_command(args: argparse.Namespace) -> None:
+    summary = curate_manifest(
+        args.manifest, args.output, tuple(args.iris_radius_range), workers=args.workers
+    )
+    print(
+        f"{summary['usable']} of {summary['photographs']} photographs meet the requirements; "
+        f"curated manifest in {args.output}"
+    )
 
 
 def extract_command(args: argparse.Namespace) -> None:
@@ -56,6 +68,17 @@ def evaluate_command(args: argparse.Namespace) -> None:
         args.allow_unverified_labels,
     )
     print(f"Wrote {len(result.metrics)} fold-level evaluations to {args.output}")
+
+
+def _add_iris_radius_range(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--iris-radius-range",
+        nargs=2,
+        type=float,
+        default=list(DEFAULT_IRIS_RADIUS_RANGE),
+        metavar=("LOW", "HIGH"),
+        help="Expected iris radius as a fraction of the longest side of the photograph",
+    )
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -88,7 +111,17 @@ def build_parser() -> argparse.ArgumentParser:
     )
     preprocess_parser.add_argument("--manifest", type=Path, required=True)
     preprocess_parser.add_argument("--output", type=Path, required=True)
+    _add_iris_radius_range(preprocess_parser)
     preprocess_parser.set_defaults(handler=preprocess_command)
+
+    curate_parser = subparsers.add_parser(
+        "curate", help="Select the photographs of a manifest that meet the pipeline requirements"
+    )
+    curate_parser.add_argument("--manifest", type=Path, required=True)
+    curate_parser.add_argument("--output", type=Path, required=True)
+    curate_parser.add_argument("--workers", type=int, default=1)
+    _add_iris_radius_range(curate_parser)
+    curate_parser.set_defaults(handler=curate_command)
 
     extract_parser = subparsers.add_parser(
         "extract", help="Extract selected feature families from a prepared dataset"

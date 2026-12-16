@@ -8,7 +8,10 @@ clínica.
 O escopo documentado do PGC inclui:
 
 - conversão restrita da base legada em Python 2 para NPZ, sem permitir *pickle* nos experimentos;
-- segmentação da pupila e da íris em imagens brutas, seguida de normalização *rubber sheet*;
+- segmentação da pupila e da íris em fotografias brutas, tolerante ao reflexo do iluminador, ao
+  clarão e à sombra, seguida de normalização *rubber sheet*;
+- curadoria automática das fotografias que atendem aos requisitos do software, com o motivo de
+  cada exclusão;
 - descritores clássicos de intensidade, LBP e Haralick como baseline de controle;
 - proxies RGB de vascularização;
 - geometria da pupila e da íris quando os contornos de segmentação estão disponíveis;
@@ -21,8 +24,10 @@ O escopo documentado do PGC inclui:
   fotométrica.
 
 Consulte [docs/METHODOLOGY.md](docs/METHODOLOGY.md) para a rastreabilidade e os limites científicos,
-[docs/BASELINE_RESULTS.md](docs/BASELINE_RESULTS.md) para a linha de base clássica e
-[docs/RECESSO_VASCULAR.md](docs/RECESSO_VASCULAR.md) para a execução do recesso sobre o eixo vascular.
+[docs/BASELINE_RESULTS.md](docs/BASELINE_RESULTS.md) para a linha de base clássica,
+[docs/RECESSO_VASCULAR.md](docs/RECESSO_VASCULAR.md) para a execução do recesso sobre o eixo vascular
+e [studies/iridografias/README.md](studies/iridografias/README.md) para os testes no dataset de
+fotografias de iridologia (segmentação, curadoria, classificação e controles).
 
 ## Integridade da base legada
 
@@ -118,11 +123,59 @@ preserva os nomes e as fontes no conjunto preparado.
   --output .\data\raw
 ```
 
-O comando grava imagens normalizadas, características geométricas, manifesto, metadados e
-`exclusions.json`. O manifesto de saída preserva o caminho de origem, o hash SHA-256 e a fonte do
-diagnóstico. As segmentações devem satisfazer os controles de qualidade mínima, contenção dos
-contornos, largura anular e limites da imagem. Falhas são registradas e excluídas sem substituição
-silenciosa.
+O comando grava imagens normalizadas, características geométricas, manifesto, metadados,
+`segmentation.csv` e `exclusions.json`. O manifesto de saída preserva o caminho de origem, o hash
+SHA-256 e a fonte do diagnóstico. Uma fotografia só entra quando a segmentação satisfaz os controles:
+qualidade mínima (contraste da borda da pupila em 70% das direções e do limbo nos arcos laterais),
+contorno da pupila dentro do contorno da íris, largura anular mínima, pupila inteira na imagem e pelo
+menos 95% da área da íris dentro da imagem. Um arquivo idêntico ao de outra amostra é excluído como
+repetido. Falhas são registradas com o motivo e excluídas sem substituição silenciosa;
+`segmentation.csv` guarda os círculos medidos e os diagnósticos de todas as fotografias, inclusive
+das rejeitadas.
+
+### Segmentação
+
+`iris_dm2.segmentation.locate_iris` trabalha numa cópia reduzida da fotografia (lado maior de 640
+pixels), de modo que raios e limiares valem para qualquer resolução:
+
+1. reflexos do iluminador (linhas claras finas, como o anel de LED, e pequenas manchas saturadas)
+   são mascarados e nunca lidos;
+2. candidatos a pupila são discos compactos mais escuros, no canal vermelho, do que o entorno em
+   pelo menos sete de oito direções; o canal vermelho é usado porque a pupila vista através do véu
+   de um reflexo deixa de ser preta, mas continua menos vermelha do que a íris;
+3. para cada candidato, a borda da pupila é refinada ao longo de raios e um limbo do tamanho
+   esperado é procurado nos dois arcos laterais (as pálpebras cobrem o alto e o baixo); o limbo
+   pode aparecer de um lado só, com metade do peso;
+4. os dois contornos são traçados ângulo a ângulo onde a borda pode ser lida; onde não pode
+   (pálpebra, reflexo, clarão), vale o círculo.
+
+`--iris-radius-range MIN MAX` informa o raio esperado da íris como fração do lado maior da
+fotografia. O padrão (0,10 a 0,48) serve a qualquer enquadramento; uma câmera de distância fixa
+permite uma faixa mais estreita, que impede confundir a borda da pupila com o limbo.
+
+### Requisitos da fotografia e curadoria
+
+```powershell
+.\.venv\Scripts\python.exe -m iris_dm2 curate `
+  --manifest .\raw_manifest.csv `
+  --output .\data\curation `
+  --workers 4
+```
+
+`curate` mede cada fotografia e grava `quality.csv` (medidas e requisitos não atendidos por
+fotografia), `curated_manifest.csv` (as linhas utilizáveis, prontas para `preprocess`) e
+`curation_summary.json` (somente contagens). Os requisitos são fixos, leem apenas a fotografia e
+nunca o rótulo:
+
+| Requisito | Limite | Motivo registrado |
+|---|---|---|
+| Pupila e íris localizadas com contraste suficiente | qualidade ≥ 0,30 | `not_located`, `weak_edges` |
+| Íris enquadrada | ≥ 95% da área na imagem | `iris_cut_by_frame` |
+| Anel da íris sem clarão | ≤ 20% do anel com os três canais ≥ 200 | `glare_over_iris` |
+| Anel da íris sem reflexo | ≤ 25% do anel sob reflexo | `reflection_over_iris` |
+| Borda da pupila visível | lida em ≥ 60% das direções | `pupil_edge_hidden` |
+| Borda da íris visível | lida em ≥ 50% das direções laterais | `limbus_edge_hidden` |
+| Arquivo único | SHA-256 não repetido | `duplicate_image` |
 
 ## Morfologia implementada
 
@@ -148,6 +201,11 @@ proxies de criptas ainda exigem validação contra anotações humanas represent
 | `dataset.npz` | Imagens, rótulos, grupos, proveniência, geometria opcional e metadados canônicos |
 | `manifest.csv` | Amostra, pessoa, classe, olho, fonte do diagnóstico, caminho e hash da origem |
 | `metadata.json` | Hashes, deduplicação, premissas e limitações |
+| `segmentation.csv` | Círculos, qualidade e diagnósticos de cada fotografia, aceita ou não |
+| `exclusions.json` | Fotografias excluídas e o motivo |
+| `quality.csv` | Medidas e requisitos não atendidos por fotografia (`curate`) |
+| `curated_manifest.csv` | Linhas do manifesto que atendem aos requisitos (`curate`) |
+| `curation_summary.json` | Contagens da curadoria por requisito e por classe (`curate`) |
 | `features_<variant>.npz` | Matriz de características, nomes, famílias, amostras e perturbação |
 | `metrics_by_fold.csv` | Métricas clássicas por modelo, conjunto, semente, *fold* e variante |
 | `predictions.csv` | Predições por amostra para auditoria |
@@ -164,8 +222,10 @@ Resultados de execução são gerados localmente e não são versionados.
 .\.venv\Scripts\python.exe -m ruff check .
 ```
 
-Os testes cobrem conversão restrita, remoção de duplicatas, segmentação, normalização *rubber sheet*,
-esquemas de características, variantes fotométricas, isolamento dos grupos e métricas obrigatórias.
+Os testes cobrem conversão restrita, remoção de duplicatas, segmentação (inclusive com reflexo em
+anel, pupila velada e limbo visível de um lado só), requisitos e curadoria, normalização *rubber
+sheet*, esquemas de características, variantes fotométricas, isolamento dos grupos e métricas
+obrigatórias.
 
 ## Dataset Provenance and Retraction
 

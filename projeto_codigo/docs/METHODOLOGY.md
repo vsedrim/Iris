@@ -7,7 +7,7 @@
 
 | Requisito do PGC | Implementação | Evidência produzida |
 |---|---|---|
-| Segmentação da íris e da pupila | `iris_dm2.preprocessing.segment_iris` | Matriz geométrica e relatório de exclusões |
+| Segmentação da íris e da pupila | `iris_dm2.segmentation.locate_iris` e `iris_dm2.preprocessing.segment_iris` | Matriz geométrica, `segmentation.csv` e relatório de exclusões |
 | Normalização *rubber sheet* | `iris_dm2.preprocessing.rubber_sheet_normalize` | Matrizes RGB com 201 amostras radiais por 720 angulares |
 | Baseline de intensidade, LBP e Haralick | Grupo `classic` | Colunas nomeadas em `features_<variant>.npz` |
 | Viabilidade de vascularização | Grupo `vascular` | *Vesselness* de Frangi, máscara, esqueleto, ramificações e proxies vermelho-verde |
@@ -21,7 +21,9 @@
 | Estabilidade entre sementes | Repetição dos *folds* agrupados | Semente em cada métrica, predição e atribuição |
 | Estabilidade fotométrica | Cinco variantes determinísticas | Variante em cada métrica e predição |
 | Contexto de execução | Hashes, versões, parâmetros e divisões exatas | `metadata.json` e configuração da execução |
-| Qualidade da segmentação | Contenção, largura anular, limites da imagem e limiar de qualidade | Amostras rejeitadas em `exclusions.json` |
+| Qualidade da segmentação | Contraste das bordas, contenção, largura anular e fração da íris na imagem | Amostras rejeitadas em `exclusions.json` |
+| Requisitos da fotografia e curadoria | `iris_dm2.quality.curate_manifest` | `quality.csv`, `curated_manifest.csv` e contagens em `curation_summary.json` |
+| Arquivos repetidos | SHA-256 de cada arquivo em `prepare_raw_manifest` e `curate_manifest` | Exclusão registrada e contagem nos metadados |
 | Proveniência por amostra | Caminho, SHA-256, fonte do diagnóstico e hash do manifesto | `manifest.csv` e `metadata.json` preparados |
 
 ## Protocolo do conjunto de dados
@@ -66,8 +68,34 @@ bloqueios. Nos testes de estabilidade, os modelos treinam com características d
 as variantes fotométricas nomeadas são usadas somente no *fold* de teste.
 
 A segmentação é rejeitada quando a qualidade fica abaixo do limiar, o contorno da pupila deixa o
-contorno da íris, a largura anular angular colapsa ou uma fronteira sai da imagem. Esses controles
-verificam consistência geométrica, não acurácia clínica da segmentação.
+contorno da íris, a largura anular angular colapsa, a pupila sai da imagem ou menos de 95% da área
+da íris está na imagem. Esses controles verificam consistência geométrica, não acurácia clínica da
+segmentação.
+
+## Protocolo de segmentação e curadoria
+
+A localização (`iris_dm2.segmentation.locate_iris`) mede sem aplicar regra de aceitação e trabalha
+numa cópia de lado maior 640 pixels. Reflexos do iluminador são mascarados por *top-hat* branco do
+mínimo entre os canais (linhas claras mais finas do que 3,5% do lado maior, como o anel de LED) e
+por manchas saturadas pequenas; nenhuma medida atravessa a máscara. A pupila é procurada primeiro,
+como disco compacto mais escuro no canal vermelho do que o entorno em pelo menos sete de oito
+setores. Cada candidato é refinado pela borda ao longo de 72 raios (o degrau que 70% dos raios
+legíveis alcançam) e recebe um limbo: pico de contraste entre duas faixas radiais nos arcos
+laterais de ±40°, com centro a até 0,15 raio da íris do centro da pupila e raio dentro da faixa
+esperada (`iris_radius_range`, fração do lado maior). O limbo visível de um lado só conta com
+metade do peso. Vence o candidato com a melhor evidência conjunta. Os contornos são então traçados
+em 720 ângulos onde a borda é legível; nos demais vale o círculo.
+
+A qualidade é `0,30 × min(degrau do limbo / 6, degrau da pupila / 10)`, em níveis de cinza da cópia
+de trabalho. Os dois divisores foram escolhidos na conferência visual das 210 fotografias do estudo
+`studies/iridografias`, e a concordância com uma referência independente foi medida na base
+anterior; os números estão naquele estudo.
+
+A curadoria (`iris_dm2.quality`) acrescenta requisitos sobre o anel da íris: no máximo 20% lavado
+por clarão, no máximo 25% sob reflexo, borda da pupila lida em pelo menos 60% das direções e borda
+da íris em pelo menos 50% das direções laterais. Os limites foram fixados antes de qualquer
+avaliação de classificação e nenhum requisito lê o rótulo. A retenção por classe é sempre relatada,
+porque requisitos de qualidade podem selecionar condições de aquisição diferentes em cada grupo.
 
 ## Protocolo morfológico
 
@@ -89,6 +117,12 @@ como proxies de morfologia da imagem.
 - As medidas de colarete, sulcos e criptas na faixa normalizada são proxies de imagem e exigem
   validação contra anotações humanas.
 - O diâmetro pupilar é relativo, salvo quando a aquisição fornece escala e iluminação controladas.
+- A localização pressupõe pupila menos vermelha do que a íris. Pupilas opacas (catarata, lente
+  intraocular) não são tratadas e tendem a ser rejeitadas pelo controle de qualidade.
+- Com o limbo visível de um lado só, o centro e o raio da íris ficam menos determinados; a razão
+  entre pupila e íris herda essa incerteza.
+- Os contornos descrevem desvios apenas onde a borda é legível; sob pálpebra, reflexo ou clarão
+  vale o círculo ajustado, o que reduz os desvios medidos.
 - A largura anular em RGB é aparente e não representa espessura anatômica.
 - `iris_thickness_mm` deve vir de medição clínica externa e identificada pela fonte.
 - O arquivo legado não permite características geométricas porque a normalização descartou contornos
