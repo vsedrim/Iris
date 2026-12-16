@@ -1,0 +1,59 @@
+{
+  "method": "current package on the Farabi photographs, default radius range",
+  "tolerance": 0.1,
+  "photographs": {
+    "all": 323,
+    "0": 175,
+    "1": 148
+  },
+  "photographs_with_reference": {
+    "all": 319,
+    "0": 173,
+    "1": 146
+  },
+  "located": {
+    "all": 323,
+    "0": 175,
+    "1": 148
+  },
+  "accepted": {
+    "all": 248,
+    "0": 144,
+    "1": 104
+  },
+  "accepted_and_right": {
+    "all": 214,
+    "0": 125,
+    "1": 89
+  },
+  "accepted_without_reference": {
+    "all": 2,
+    "0": 2,
+    "1": 0
+  },
+  "right_among_accepted": 0.8629,
+  "right_among_all": 0.6997,
+  "right": {
+    "all": 226,
+    "0": 127,
+    "1": 99
+  },
+  "agreement_located_with_reference": {
+    "photographs": 319,
+    "limbus_radius_within_10_percent": 0.8558,
+    "limbus_centre_within_10_percent": 0.8182,
+    "pupil_radius_within_10_percent": 0.7931,
+    "pupil_centre_within_10_percent": 0.8527,
+    "all_four_within_10_percent": 0.7085,
+    "all_four_count": 226
+  },
+  "agreement_accepted_with_reference": {
+    "photographs": 246,
+    "limbus_radius_within_10_percent": 0.9431,
+    "limbus_centre_within_10_percent": 0.9268,
+    "pupil_radius_within_10_percent": 0.9756,
+    "pupil_centre_within_10_percent": 0.9593,
+    "all_four_within_10_percent": 0.8699,
+    "all_four_count": 214
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "manifest_sha256": "059bf23678e77d7bf69bc6e9b5d1260c42e2552f42ece2f908d38188b57035c4",
+  "iris_radius_range": [
+    0.25,
+    0.42
+  ],
+  "thresholds": {
+    "min_segmentation_quality": 0.3,
+    "min_iris_fraction_in_frame": 0.95,
+    "max_washed_out_fraction": 0.2,
+    "washed_out_level": 200.0,
+    "max_reflection_fraction": 0.25,
+    "min_pupil_edge_coverage": 0.6,
+    "min_limbus_edge_coverage": 0.5
+  },
+  "photographs": 210,
+  "photographs_by_label": {
+    "0": 122,
+    "1": 88
+  },
+  "usable": 97,
+  "usable_by_label": {
+    "0": 55,
+    "1": 42
+  },
+  "people": 101,
+  "people_with_usable_photograph": 75,
+  "people_with_usable_photograph_by_label": {
+    "0": 43,
+    "1": 32
+  },
+  "unmet_requirements": {
+    "unreadable_image": {
+      "description": "the image file cannot be read",
+      "photographs": 0,
+      "by_label": {
+        "0": 0,
+        "1": 0
+      }
+    },
+    "duplicate_image": {
+      "description": "the image file is identical to that of another sample",
+      "photographs": 7,
+      "by_label": {
+        "0": 0,
+        "1": 7
+      }
+    },
+    "not_located": {
+      "description": "no pupil with an iris of the expected size around it was found",
+      "photographs": 0,
+      "by_label": {
+        "0": 0,
+        "1": 0
+      }
+    },
+    "weak_edges": {
+      "description": "the pupil or the iris boundary has too little contrast",
+      "photographs": 43,
+      "by_label": {
+        "0": 33,
+        "1": 10
+      }
+    },
+    "iris_cut_by_frame": {
+      "description": "too little of the iris is inside the photograph",
+      "photographs": 21,
+      "by_label": {
+        "0": 16,
+        "1": 5
+      }
+    },
+    "implausible_geometry": {
+      "description": "the two boundaries do not form an iris ring",
+      "photographs": 0,
+      "by_label": {
+        "0": 0,
+        "1": 0
+      }
+    },
+    "glare_over_iris": {
+      "description": "too much of the iris ring is washed out by glare",
+      "photographs": 43,
+      "by_label": {
+        "0": 14,
+        "1": 29
+      }
+    },
+    "reflection_over_iris": {
+      "description": "too much of the iris ring is covered by reflections",
+      "photographs": 0,
+      "by_label": {
+        "0": 0,
+        "1": 0
+      }
+    },
+    "pupil_edge_hidden": {
+      "description": "the pupil edge shows in too few directions",
+      "photographs": 9,
+      "by_label": {
+        "0": 6,
+        "1": 3
+      }
+    },
+    "limbus_edge_hidden": {
+      "description": "the iris boundary shows in too few lateral directions",
+      "photographs": 7,
+      "by_label": {
+        "0": 7,
+        "1": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "photographs": 210,
+  "photographs_by_label": {
+    "0": 122,
+    "1": 88
+  },
+  "folders_by_label": {
+    "0": 61,
+    "1": 44
+  },
+  "people_by_label": {
+    "0": 61,
+    "1": 40
+  },
+  "eyes": {
+    "L": 105,
+    "R": 105
+  },
+  "repeated_files": 7,
+  "repeated_files_by_label": {
+    "0": 0,
+    "1": 7
+  },
+  "folders_sharing_a_file": 8,
+  "folders_merged_into_another_person": 4,
+  "diagnosis_source": "iridologist_spreadsheet",
+  "diagnosis_verified": false
+}

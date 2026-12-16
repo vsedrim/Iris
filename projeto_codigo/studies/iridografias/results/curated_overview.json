@@ -1,0 +1,526 @@
+{
+  "name": "curated",
+  "photographs": 97,
+  "photographs_by_label": {
+    "0": 55,
+    "1": 42
+  },
+  "people_by_label": {
+    "0": 43,
+    "1": 32
+  },
+  "seeds": [
+    42,
+    123,
+    2025
+  ],
+  "folds": 5,
+  "majority_class_accuracy": 0.567,
+  "clinical_label_status": "unverified_diabetic_vs_control",
+  "original": [
+    {
+      "feature_set": "all",
+      "model": "adaboost",
+      "accuracy_mean": 0.6804,
+      "accuracy_std": 0.1292,
+      "sensitivity_mean": 0.6963,
+      "sensitivity_std": 0.1751,
+      "specificity_mean": 0.6667,
+      "specificity_std": 0.1707,
+      "precision_mean": 0.6255,
+      "precision_std": 0.1369,
+      "f1_mean": 0.6508,
+      "f1_std": 0.1422,
+      "accuracy_interval_95_by_person": [
+        0.5933,
+        0.7657
+      ]
+    },
+    {
+      "feature_set": "classic",
+      "model": "adaboost",
+      "accuracy_mean": 0.6911,
+      "accuracy_std": 0.131,
+      "sensitivity_mean": 0.713,
+      "sensitivity_std": 0.1693,
+      "specificity_mean": 0.6727,
+      "specificity_std": 0.1876,
+      "precision_mean": 0.646,
+      "precision_std": 0.1522,
+      "f1_mean": 0.6669,
+      "f1_std": 0.1318,
+      "accuracy_interval_95_by_person": [
+        0.6007,
+        0.7778
+      ]
+    },
+    {
+      "feature_set": "geometry",
+      "model": "adaboost",
+      "accuracy_mean": 0.6868,
+      "accuracy_std": 0.0828,
+      "sensitivity_mean": 0.5056,
+      "sensitivity_std": 0.1521,
+      "specificity_mean": 0.8242,
+      "specificity_std": 0.1164,
+      "precision_mean": 0.708,
+      "precision_std": 0.1633,
+      "f1_mean": 0.5758,
+      "f1_std": 0.1231,
+      "accuracy_interval_95_by_person": [
+        0.6039,
+        0.7585
+      ]
+    },
+    {
+      "feature_set": "morphology",
+      "model": "adaboost",
+      "accuracy_mean": 0.5489,
+      "accuracy_std": 0.1124,
+      "sensitivity_mean": 0.4694,
+      "sensitivity_std": 0.2792,
+      "specificity_mean": 0.6061,
+      "specificity_std": 0.2052,
+      "precision_mean": 0.4723,
+      "precision_std": 0.1454,
+      "f1_mean": 0.4417,
+      "f1_std": 0.1967,
+      "accuracy_interval_95_by_person": [
+        0.4631,
+        0.6352
+      ]
+    },
+    {
+      "feature_set": "vascular",
+      "model": "adaboost",
+      "accuracy_mean": 0.7193,
+      "accuracy_std": 0.1273,
+      "sensitivity_mean": 0.7843,
+      "sensitivity_std": 0.2144,
+      "specificity_mean": 0.6667,
+      "specificity_std": 0.1872,
+      "precision_mean": 0.659,
+      "precision_std": 0.133,
+      "f1_mean": 0.7019,
+      "f1_std": 0.1422,
+      "accuracy_interval_95_by_person": [
+        0.6285,
+        0.8
+      ]
+    },
+    {
+      "feature_set": "all",
+      "model": "logistic_regression",
+      "accuracy_mean": 0.6158,
+      "accuracy_std": 0.1139,
+      "sensitivity_mean": 0.5704,
+      "sensitivity_std": 0.1752,
+      "specificity_mean": 0.6485,
+      "specificity_std": 0.1452,
+      "precision_mean": 0.5599,
+      "precision_std": 0.1414,
+      "f1_mean": 0.5572,
+      "f1_std": 0.1408,
+      "accuracy_interval_95_by_person": [
+        0.5219,
+        0.7026
+      ]
+    },
+    {
+      "feature_set": "classic",
+      "model": "logistic_regression",
+      "accuracy_mean": 0.65,
+      "accuracy_std": 0.0997,
+      "sensitivity_mean": 0.6333,
+      "sensitivity_std": 0.1955,
+      "specificity_mean": 0.6606,
+      "specificity_std": 0.1261,
+      "precision_mean": 0.588,
+      "precision_std": 0.1123,
+      "f1_mean": 0.6014,
+      "f1_std": 0.1335,
+      "accuracy_interval_95_by_person": [
+        0.558,
+        0.7355
+      ]
+    },
+    {
+      "feature_set": "geometry",
+      "model": "logistic_regression",
+      "accuracy_mean": 0.7014,
+      "accuracy_std": 0.1147,
+      "sensitivity_mean": 0.6861,
+      "sensitivity_std": 0.2141,
+      "specificity_mean": 0.7152,
+      "specificity_std": 0.1184,
+      "precision_mean": 0.6454,
+      "precision_std": 0.1366,
+      "f1_mean": 0.6548,
+      "f1_std": 0.1571,
+      "accuracy_interval_95_by_person": [
+        0.6042,
+        0.7913
+      ]
+    },
+    {
+      "feature_set": "morphology",
+      "model": "logistic_regression",
+      "accuracy_mean": 0.5774,
+      "accuracy_std": 0.0898,
+      "sensitivity_mean": 0.5593,
+      "sensitivity_std": 0.2482,
+      "specificity_mean": 0.5879,
+      "specificity_std": 0.1452,
+      "precision_mean": 0.4899,
+      "precision_std": 0.1563,
+      "f1_mean": 0.5109,
+      "f1_std": 0.1814,
+      "accuracy_interval_95_by_person": [
+        0.4851,
+        0.6603
+      ]
+    },
+    {
+      "feature_set": "vascular",
+      "model": "logistic_regression",
+      "accuracy_mean": 0.7335,
+      "accuracy_std": 0.0999,
+      "sensitivity_mean": 0.7648,
+      "sensitivity_std": 0.1417,
+      "specificity_mean": 0.7091,
+      "specificity_std": 0.1544,
+      "precision_mean": 0.6881,
+      "precision_std": 0.1371,
+      "f1_mean": 0.7142,
+      "f1_std": 0.1001,
+      "accuracy_interval_95_by_person": [
+        0.6416,
+        0.8123
+      ]
+    },
+    {
+      "feature_set": "all",
+      "model": "mlp",
+      "accuracy_mean": 0.7081,
+      "accuracy_std": 0.1092,
+      "sensitivity_mean": 0.7278,
+      "sensitivity_std": 0.1587,
+      "specificity_mean": 0.6909,
+      "specificity_std": 0.1641,
+      "precision_mean": 0.6648,
+      "precision_std": 0.1512,
+      "f1_mean": 0.6822,
+      "f1_std": 0.1154,
+      "accuracy_interval_95_by_person": [
+        0.619,
+        0.793
+      ]
+    },
+    {
+      "feature_set": "classic",
+      "model": "mlp",
+      "accuracy_mean": 0.6842,
+      "accuracy_std": 0.1082,
+      "sensitivity_mean": 0.6741,
+      "sensitivity_std": 0.159,
+      "specificity_mean": 0.6909,
+      "specificity_std": 0.1408,
+      "precision_mean": 0.6361,
+      "precision_std": 0.1238,
+      "f1_mean": 0.6456,
+      "f1_std": 0.1224,
+      "accuracy_interval_95_by_person": [
+        0.5934,
+        0.7702
+      ]
+    },
+    {
+      "feature_set": "geometry",
+      "model": "mlp",
+      "accuracy_mean": 0.6947,
+      "accuracy_std": 0.1072,
+      "sensitivity_mean": 0.6204,
+      "sensitivity_std": 0.2091,
+      "specificity_mean": 0.7515,
+      "specificity_std": 0.1112,
+      "precision_mean": 0.6504,
+      "precision_std": 0.1547,
+      "f1_mean": 0.6244,
+      "f1_std": 0.1697,
+      "accuracy_interval_95_by_person": [
+        0.61,
+        0.7778
+      ]
+    },
+    {
+      "feature_set": "morphology",
+      "model": "mlp",
+      "accuracy_mean": 0.5705,
+      "accuracy_std": 0.0887,
+      "sensitivity_mean": 0.4565,
+      "sensitivity_std": 0.2044,
+      "specificity_mean": 0.6545,
+      "specificity_std": 0.134,
+      "precision_mean": 0.4933,
+      "precision_std": 0.1363,
+      "f1_mean": 0.4625,
+      "f1_std": 0.1597,
+      "accuracy_interval_95_by_person": [
+        0.4867,
+        0.6554
+      ]
+    },
+    {
+      "feature_set": "vascular",
+      "model": "mlp",
+      "accuracy_mean": 0.6339,
+      "accuracy_std": 0.1136,
+      "sensitivity_mean": 0.6,
+      "sensitivity_std": 0.2094,
+      "specificity_mean": 0.6606,
+      "specificity_std": 0.1516,
+      "precision_mean": 0.5669,
+      "precision_std": 0.1369,
+      "f1_mean": 0.5723,
+      "f1_std": 0.1717,
+      "accuracy_interval_95_by_person": [
+        0.5455,
+        0.7182
+      ]
+    },
+    {
+      "feature_set": "all",
+      "model": "random_forest",
+      "accuracy_mean": 0.7088,
+      "accuracy_std": 0.143,
+      "sensitivity_mean": 0.7065,
+      "sensitivity_std": 0.1984,
+      "specificity_mean": 0.7091,
+      "specificity_std": 0.1888,
+      "precision_mean": 0.6762,
+      "precision_std": 0.1839,
+      "f1_mean": 0.6764,
+      "f1_std": 0.1523,
+      "accuracy_interval_95_by_person": [
+        0.621,
+        0.798
+      ]
+    },
+    {
+      "feature_set": "classic",
+      "model": "random_forest",
+      "accuracy_mean": 0.7086,
+      "accuracy_std": 0.1288,
+      "sensitivity_mean": 0.6907,
+      "sensitivity_std": 0.2194,
+      "specificity_mean": 0.7212,
+      "specificity_std": 0.17,
+      "precision_mean": 0.6789,
+      "precision_std": 0.1701,
+      "f1_mean": 0.6647,
+      "f1_std": 0.1518,
+      "accuracy_interval_95_by_person": [
+        0.6159,
+        0.7957
+      ]
+    },
+    {
+      "feature_set": "geometry",
+      "model": "random_forest",
+      "accuracy_mean": 0.6535,
+      "accuracy_std": 0.0953,
+      "sensitivity_mean": 0.5407,
+      "sensitivity_std": 0.1491,
+      "specificity_mean": 0.7394,
+      "specificity_std": 0.1781,
+      "precision_mean": 0.6368,
+      "precision_std": 0.1345,
+      "f1_mean": 0.5701,
+      "f1_std": 0.1141,
+      "accuracy_interval_95_by_person": [
+        0.5673,
+        0.734
+      ]
+    },
+    {
+      "feature_set": "morphology",
+      "model": "random_forest",
+      "accuracy_mean": 0.5916,
+      "accuracy_std": 0.093,
+      "sensitivity_mean": 0.4102,
+      "sensitivity_std": 0.2,
+      "specificity_mean": 0.7273,
+      "specificity_std": 0.1537,
+      "precision_mean": 0.5464,
+      "precision_std": 0.1815,
+      "f1_mean": 0.4478,
+      "f1_std": 0.1572,
+      "accuracy_interval_95_by_person": [
+        0.5,
+        0.6774
+      ]
+    },
+    {
+      "feature_set": "vascular",
+      "model": "random_forest",
+      "accuracy_mean": 0.6237,
+      "accuracy_std": 0.1226,
+      "sensitivity_mean": 0.5685,
+      "sensitivity_std": 0.2126,
+      "specificity_mean": 0.6667,
+      "specificity_std": 0.1741,
+      "precision_mean": 0.5707,
+      "precision_std": 0.1537,
+      "f1_mean": 0.5551,
+      "f1_std": 0.1622,
+      "accuracy_interval_95_by_person": [
+        0.5261,
+        0.719
+      ]
+    },
+    {
+      "feature_set": "all",
+      "model": "svm",
+      "accuracy_mean": 0.7461,
+      "accuracy_std": 0.1148,
+      "sensitivity_mean": 0.863,
+      "sensitivity_std": 0.1228,
+      "specificity_mean": 0.6545,
+      "specificity_std": 0.1888,
+      "precision_mean": 0.6767,
+      "precision_std": 0.1267,
+      "f1_mean": 0.7504,
+      "f1_std": 0.0999,
+      "accuracy_interval_95_by_person": [
+        0.652,
+        0.8315
+      ]
+    },
+    {
+      "feature_set": "classic",
+      "model": "svm",
+      "accuracy_mean": 0.7567,
+      "accuracy_std": 0.109,
+      "sensitivity_mean": 0.888,
+      "sensitivity_std": 0.1082,
+      "specificity_mean": 0.6545,
+      "specificity_std": 0.1888,
+      "precision_mean": 0.684,
+      "precision_std": 0.1205,
+      "f1_mean": 0.7643,
+      "f1_std": 0.0883,
+      "accuracy_interval_95_by_person": [
+        0.6562,
+        0.844
+      ]
+    },
+    {
+      "feature_set": "geometry",
+      "model": "svm",
+      "accuracy_mean": 0.7088,
+      "accuracy_std": 0.1038,
+      "sensitivity_mean": 0.7009,
+      "sensitivity_std": 0.1692,
+      "specificity_mean": 0.7152,
+      "specificity_std": 0.1184,
+      "precision_mean": 0.6576,
+      "precision_std": 0.1172,
+      "f1_mean": 0.6712,
+      "f1_std": 0.1239,
+      "accuracy_interval_95_by_person": [
+        0.6215,
+        0.7921
+      ]
+    },
+    {
+      "feature_set": "morphology",
+      "model": "svm",
+      "accuracy_mean": 0.6154,
+      "accuracy_std": 0.0775,
+      "sensitivity_mean": 0.5213,
+      "sensitivity_std": 0.1569,
+      "specificity_mean": 0.6848,
+      "specificity_std": 0.157,
+      "precision_mean": 0.5712,
+      "precision_std": 0.1093,
+      "f1_mean": 0.5322,
+      "f1_std": 0.1077,
+      "accuracy_interval_95_by_person": [
+        0.5312,
+        0.6989
+      ]
+    },
+    {
+      "feature_set": "vascular",
+      "model": "svm",
+      "accuracy_mean": 0.6953,
+      "accuracy_std": 0.0973,
+      "sensitivity_mean": 0.8028,
+      "sensitivity_std": 0.1375,
+      "specificity_mean": 0.6121,
+      "specificity_std": 0.1516,
+      "precision_mean": 0.6228,
+      "precision_std": 0.0902,
+      "f1_mean": 0.6952,
+      "f1_std": 0.0864,
+      "accuracy_interval_95_by_person": [
+        0.5986,
+        0.781
+      ]
+    }
+  ],
+  "accuracy_by_feature_set": {
+    "all": {
+      "mean_over_models": 0.6918,
+      "lowest_model": 0.6158,
+      "highest_model": 0.7461,
+      "highest_model_name": "svm"
+    },
+    "classic": {
+      "mean_over_models": 0.6981,
+      "lowest_model": 0.65,
+      "highest_model": 0.7567,
+      "highest_model_name": "svm"
+    },
+    "geometry": {
+      "mean_over_models": 0.6891,
+      "lowest_model": 0.6535,
+      "highest_model": 0.7088,
+      "highest_model_name": "svm"
+    },
+    "morphology": {
+      "mean_over_models": 0.5808,
+      "lowest_model": 0.5489,
+      "highest_model": 0.6154,
+      "highest_model_name": "svm"
+    },
+    "vascular": {
+      "mean_over_models": 0.6811,
+      "lowest_model": 0.6237,
+      "highest_model": 0.7335,
+      "highest_model_name": "logistic_regression"
+    }
+  },
+  "accuracy_change_under_photometric_variants": {
+    "brightness_high": {
+      "mean_change": -0.0196,
+      "largest_drop": -0.0896,
+      "largest_gain": 0.0553
+    },
+    "brightness_low": {
+      "mean_change": -0.0302,
+      "largest_drop": -0.1482,
+      "largest_gain": 0.0182
+    },
+    "contrast_high": {
+      "mean_change": -0.0066,
+      "largest_drop": -0.0595,
+      "largest_gain": 0.0444
+    },
+    "contrast_low": {
+      "mean_change": 0.0004,
+      "largest_drop": -0.0661,
+      "largest_gain": 0.0477
+    }
+  }
+}

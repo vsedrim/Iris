@@ -17,6 +17,24 @@ transferência e descritores cromáticos pertencem à IC2, mantida separadamente
 A proposta não valida a iridologia e não deve ser usada para diagnóstico individual ou decisões
 clínicas.
 
+## Estudo mais recente: fotografias de iridologia
+
+![Quatro números do estudo](projeto_codigo/studies/iridografias/figures/fig0_resumo.png)
+
+Em dezembro de 2026 o pipeline foi testado em 210 fotografias feitas com câmera de iridologia
+(anel de LED):
+
+- o segmentador novo localiza a pupila e a íris nessas fotos: a parcela das fotos aprovadas com a
+  segmentação no lugar certo foi de 1% para 96%;
+- a curadoria automática (`iris-dm2 curate`) seleciona as 97 fotos que atendem aos requisitos do
+  software e registra o motivo de cada exclusão;
+- os descritores da íris chegam a 0,58–0,70 de acurácia, mas um controle que só vê a exposição da
+  foto chega a 0,72–0,75: nessa base, a acurácia reflete como cada grupo foi fotografado, não a
+  íris.
+
+Método, figuras, controles e limites estão em
+[`projeto_codigo/studies/iridografias/`](projeto_codigo/studies/iridografias/README.md).
+
 ## Conteúdo
 
 - [`projeto_pgc.pdf`](projeto_pgc.pdf): versão compilada do projeto.
@@ -29,6 +47,8 @@ clínicas.
   exploratórios da linha de base clássica.
 - [`projeto_codigo/docs/RECESSO_VASCULAR.md`](projeto_codigo/docs/RECESSO_VASCULAR.md): execução de
   recesso com o proxy RGB de vascularização e plano de validação.
+- [`projeto_codigo/studies/iridografias/`](projeto_codigo/studies/iridografias/README.md): testes,
+  curadoria e controles nas fotografias de iridologia.
 
 ## Execução
 

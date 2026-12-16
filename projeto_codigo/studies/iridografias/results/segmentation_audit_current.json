@@ -1,0 +1,59 @@
+{
+  "method": "current package, quality controls",
+  "tolerance": 0.1,
+  "photographs": {
+    "all": 210,
+    "0": 122,
+    "1": 88
+  },
+  "photographs_with_reference": {
+    "all": 177,
+    "0": 98,
+    "1": 79
+  },
+  "located": {
+    "all": 203,
+    "0": 122,
+    "1": 81
+  },
+  "accepted": {
+    "all": 139,
+    "0": 73,
+    "1": 66
+  },
+  "accepted_and_right": {
+    "all": 134,
+    "0": 71,
+    "1": 63
+  },
+  "accepted_without_reference": {
+    "all": 5,
+    "0": 2,
+    "1": 3
+  },
+  "right_among_accepted": 0.964,
+  "right_among_all": 0.8095,
+  "right": {
+    "all": 170,
+    "0": 98,
+    "1": 72
+  },
+  "agreement_located_with_reference": {
+    "photographs": 170,
+    "limbus_radius_within_10_percent": 1.0,
+    "limbus_centre_within_10_percent": 1.0,
+    "pupil_radius_within_10_percent": 1.0,
+    "pupil_centre_within_10_percent": 1.0,
+    "all_four_within_10_percent": 1.0,
+    "all_four_count": 170
+  },
+  "agreement_accepted_with_reference": {
+    "photographs": 134,
+    "limbus_radius_within_10_percent": 1.0,
+    "limbus_centre_within_10_percent": 1.0,
+    "pupil_radius_within_10_percent": 1.0,
+    "pupil_centre_within_10_percent": 1.0,
+    "all_four_within_10_percent": 1.0,
+    "all_four_count": 134
+  }
+}

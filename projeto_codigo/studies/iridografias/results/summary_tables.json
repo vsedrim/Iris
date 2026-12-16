@@ -1,0 +1,1480 @@
+{
+  "processable": {
+    "all": {
+      "photographs_by_label": {
+        "0": 73,
+        "1": 66
+      },
+      "people_by_label": {
+        "0": 48,
+        "1": 37
+      },
+      "majority_class_accuracy": 0.5252,
+      "iris_descriptors": {
+        "all": {
+          "accuracy": [
+            0.6596,
+            0.6093,
+            0.708
+          ],
+          "balanced_accuracy": [
+            0.6636,
+            0.6081,
+            0.716
+          ],
+          "sensitivity": [
+            0.7308,
+            0.5703,
+            0.8733
+          ],
+          "specificity": [
+            0.5964,
+            0.5587,
+            0.646
+          ]
+        },
+        "classic": {
+          "accuracy": [
+            0.6673,
+            0.6236,
+            0.7104
+          ],
+          "balanced_accuracy": [
+            0.6714,
+            0.6242,
+            0.7184
+          ],
+          "sensitivity": [
+            0.7437,
+            0.6114,
+            0.878
+          ],
+          "specificity": [
+            0.599,
+            0.5587,
+            0.6371
+          ]
+        },
+        "geometry": {
+          "accuracy": [
+            0.6257,
+            0.578,
+            0.6664
+          ],
+          "balanced_accuracy": [
+            0.6243,
+            0.5777,
+            0.6676
+          ],
+          "sensitivity": [
+            0.5831,
+            0.4864,
+            0.659
+          ],
+          "specificity": [
+            0.6655,
+            0.5689,
+            0.8175
+          ]
+        },
+        "morphology": {
+          "accuracy": [
+            0.5968,
+            0.5439,
+            0.628
+          ],
+          "balanced_accuracy": [
+            0.5979,
+            0.5447,
+            0.6293
+          ],
+          "sensitivity": [
+            0.6121,
+            0.5256,
+            0.7125
+          ],
+          "specificity": [
+            0.5838,
+            0.5397,
+            0.6444
+          ]
+        },
+        "vascular": {
+          "accuracy": [
+            0.6827,
+            0.609,
+            0.7226
+          ],
+          "balanced_accuracy": [
+            0.6878,
+            0.6099,
+            0.7312
+          ],
+          "sensitivity": [
+            0.7733,
+            0.607,
+            0.8941
+          ],
+          "specificity": [
+            0.6022,
+            0.5124,
+            0.6546
+          ]
+        }
+      },
+      "controls": {
+        "background": {
+          "accuracy": [
+            0.7211,
+            0.6427,
+            0.7605
+          ],
+          "balanced_accuracy": [
+            0.7265,
+            0.6423,
+            0.7688
+          ],
+          "sensitivity": [
+            0.8231,
+            0.6352,
+            0.9443
+          ],
+          "specificity": [
+            0.6299,
+            0.5813,
+            0.6638
+          ]
+        },
+        "exposure": {
+          "accuracy": [
+            0.7211,
+            0.6161,
+            0.7772
+          ],
+          "balanced_accuracy": [
+            0.728,
+            0.6167,
+            0.787
+          ],
+          "sensitivity": [
+            0.8514,
+            0.6201,
+            0.9696
+          ],
+          "specificity": [
+            0.6046,
+            0.5911,
+            0.6133
+          ]
+        },
+        "pupil": {
+          "accuracy": [
+            0.7107,
+            0.696,
+            0.7271
+          ],
+          "balanced_accuracy": [
+            0.7155,
+            0.7003,
+            0.7291
+          ],
+          "sensitivity": [
+            0.791,
+            0.7168,
+            0.8637
+          ],
+          "specificity": [
+            0.64,
+            0.5467,
+            0.7375
+          ]
+        }
+      }
+    },
+    "bright_only": {
+      "photographs_by_label": {
+        "0": 31,
+        "1": 64
+      },
+      "people_by_label": {
+        "0": 18,
+        "1": 35
+      },
+      "majority_class_accuracy": 0.6737,
+      "iris_descriptors": {
+        "all": {
+          "accuracy": [
+            0.5411,
+            0.4175,
+            0.6281
+          ],
+          "balanced_accuracy": [
+            0.4389,
+            0.3915,
+            0.4961
+          ],
+          "sensitivity": [
+            0.7304,
+            0.4624,
+            0.9154
+          ],
+          "specificity": [
+            0.1473,
+            0.0206,
+            0.3206
+          ]
+        },
+        "classic": {
+          "accuracy": [
+            0.5432,
+            0.407,
+            0.6526
+          ],
+          "balanced_accuracy": [
+            0.4409,
+            0.3856,
+            0.5083
+          ],
+          "sensitivity": [
+            0.7327,
+            0.441,
+            0.9214
+          ],
+          "specificity": [
+            0.1492,
+            0.0,
+            0.3302
+          ]
+        },
+        "geometry": {
+          "accuracy": [
+            0.586,
+            0.5368,
+            0.6316
+          ],
+          "balanced_accuracy": [
+            0.5098,
+            0.4728,
+            0.5867
+          ],
+          "sensitivity": [
+            0.7279,
+            0.5731,
+            0.9274
+          ],
+          "specificity": [
+            0.2917,
+            0.0222,
+            0.581
+          ]
+        },
+        "morphology": {
+          "accuracy": [
+            0.5677,
+            0.5053,
+            0.6246
+          ],
+          "balanced_accuracy": [
+            0.4858,
+            0.4551,
+            0.5664
+          ],
+          "sensitivity": [
+            0.7239,
+            0.5778,
+            0.9162
+          ],
+          "specificity": [
+            0.2476,
+            0.0222,
+            0.5286
+          ]
+        },
+        "vascular": {
+          "accuracy": [
+            0.5376,
+            0.393,
+            0.6386
+          ],
+          "balanced_accuracy": [
+            0.4432,
+            0.3429,
+            0.4971
+          ],
+          "sensitivity": [
+            0.7128,
+            0.4906,
+            0.9457
+          ],
+          "specificity": [
+            0.1736,
+            0.0,
+            0.3524
+          ]
+        }
+      },
+      "controls": {
+        "background": {
+          "accuracy": [
+            0.5874,
+            0.5404,
+            0.6526
+          ],
+          "balanced_accuracy": [
+            0.4962,
+            0.4763,
+            0.5172
+          ],
+          "sensitivity": [
+            0.7628,
+            0.6538,
+            0.9483
+          ],
+          "specificity": [
+            0.2295,
+            0.0444,
+            0.3603
+          ]
+        },
+        "exposure": {
+          "accuracy": [
+            0.5263,
+            0.4246,
+            0.6596
+          ],
+          "balanced_accuracy": [
+            0.4318,
+            0.3867,
+            0.4895
+          ],
+          "sensitivity": [
+            0.7014,
+            0.494,
+            0.9791
+          ],
+          "specificity": [
+            0.1622,
+            0.0,
+            0.2794
+          ]
+        },
+        "pupil": {
+          "accuracy": [
+            0.5986,
+            0.5158,
+            0.6561
+          ],
+          "balanced_accuracy": [
+            0.5331,
+            0.4931,
+            0.5953
+          ],
+          "sensitivity": [
+            0.7218,
+            0.5368,
+            0.9641
+          ],
+          "specificity": [
+            0.3444,
+            0.0222,
+            0.5952
+          ]
+        }
+      }
+    },
+    "women_only": {
+      "photographs_by_label": {
+        "0": 33,
+        "1": 66
+      },
+      "people_by_label": {
+        "0": 22,
+        "1": 37
+      },
+      "majority_class_accuracy": 0.6667,
+      "iris_descriptors": {
+        "all": {
+          "accuracy": [
+            0.7514,
+            0.73,
+            0.7779
+          ],
+          "balanced_accuracy": [
+            0.6866,
+            0.6777,
+            0.7043
+          ],
+          "sensitivity": [
+            0.884,
+            0.8348,
+            0.9245
+          ],
+          "specificity": [
+            0.4892,
+            0.4571,
+            0.5206
+          ]
+        },
+        "classic": {
+          "accuracy": [
+            0.7514,
+            0.7202,
+            0.7909
+          ],
+          "balanced_accuracy": [
+            0.6862,
+            0.6654,
+            0.7116
+          ],
+          "sensitivity": [
+            0.886,
+            0.8198,
+            0.9502
+          ],
+          "specificity": [
+            0.4864,
+            0.4683,
+            0.5254
+          ]
+        },
+        "geometry": {
+          "accuracy": [
+            0.711,
+            0.6826,
+            0.7339
+          ],
+          "balanced_accuracy": [
+            0.6541,
+            0.6026,
+            0.7027
+          ],
+          "sensitivity": [
+            0.8253,
+            0.7388,
+            0.9198
+          ],
+          "specificity": [
+            0.4829,
+            0.3048,
+            0.6667
+          ]
+        },
+        "morphology": {
+          "accuracy": [
+            0.6673,
+            0.6132,
+            0.7314
+          ],
+          "balanced_accuracy": [
+            0.6027,
+            0.5546,
+            0.6885
+          ],
+          "sensitivity": [
+            0.7969,
+            0.6725,
+            0.9297
+          ],
+          "specificity": [
+            0.4086,
+            0.2937,
+            0.5571
+          ]
+        },
+        "vascular": {
+          "accuracy": [
+            0.7144,
+            0.6467,
+            0.7532
+          ],
+          "balanced_accuracy": [
+            0.6485,
+            0.5898,
+            0.7339
+          ],
+          "sensitivity": [
+            0.8456,
+            0.759,
+            0.9451
+          ],
+          "specificity": [
+            0.4514,
+            0.3143,
+            0.6794
+          ]
+        }
+      },
+      "controls": {
+        "background": {
+          "accuracy": [
+            0.7663,
+            0.6793,
+            0.8109
+          ],
+          "balanced_accuracy": [
+            0.7057,
+            0.621,
+            0.7349
+          ],
+          "sensitivity": [
+            0.8878,
+            0.7945,
+            0.9652
+          ],
+          "specificity": [
+            0.5235,
+            0.4476,
+            0.5952
+          ]
+        },
+        "exposure": {
+          "accuracy": [
+            0.7977,
+            0.73,
+            0.8381
+          ],
+          "balanced_accuracy": [
+            0.7297,
+            0.6626,
+            0.7725
+          ],
+          "sensitivity": [
+            0.9358,
+            0.8634,
+            0.9703
+          ],
+          "specificity": [
+            0.5235,
+            0.4619,
+            0.5746
+          ]
+        },
+        "pupil": {
+          "accuracy": [
+            0.7375,
+            0.6972,
+            0.7914
+          ],
+          "balanced_accuracy": [
+            0.6832,
+            0.6367,
+            0.7216
+          ],
+          "sensitivity": [
+            0.8499,
+            0.7443,
+            0.9352
+          ],
+          "specificity": [
+            0.5165,
+            0.4397,
+            0.6333
+          ]
+        }
+      }
+    },
+    "look_of_photograph": {
+      "threshold": 122.76,
+      "photographs": {
+        "bright": {
+          "0": 31,
+          "1": 64
+        },
+        "dark": {
+          "0": 42,
+          "1": 2
+        }
+      },
+      "rule_bright_means_dm2": {
+        "accuracy": 0.7626,
+        "sensitivity": 0.9697,
+        "specificity": 0.5753,
+        "precision": 0.6737,
+        "f1": 0.795
+      },
+      "hit_rate_by_look": {
+        "all": {
+          "specificity_dark_controls": [
+            0.9508,
+            0.9206,
+            0.9762
+          ],
+          "specificity_bright_controls": [
+            0.1118,
+            0.043,
+            0.1935
+          ],
+          "sensitivity_bright_dm2": [
+            0.75,
+            0.5885,
+            0.901
+          ],
+          "sensitivity_dark_dm2": [
+            0.1,
+            0.0,
+            0.5
+          ]
+        },
+        "classic": {
+          "specificity_dark_controls": [
+            0.9445,
+            0.9048,
+            0.9683
+          ],
+          "specificity_bright_controls": [
+            0.1269,
+            0.043,
+            0.1828
+          ],
+          "sensitivity_bright_dm2": [
+            0.7625,
+            0.625,
+            0.9062
+          ],
+          "sensitivity_dark_dm2": [
+            0.1333,
+            0.0,
+            0.5
+          ]
+        },
+        "geometry": {
+          "specificity_dark_controls": [
+            0.7794,
+            0.6905,
+            0.8968
+          ],
+          "specificity_bright_controls": [
+            0.5118,
+            0.4086,
+            0.7097
+          ],
+          "sensitivity_bright_dm2": [
+            0.5854,
+            0.4844,
+            0.6615
+          ],
+          "sensitivity_dark_dm2": [
+            0.4667,
+            0.3333,
+            0.5
+          ]
+        },
+        "morphology": {
+          "specificity_dark_controls": [
+            0.746,
+            0.6349,
+            0.8175
+          ],
+          "specificity_bright_controls": [
+            0.3634,
+            0.2473,
+            0.4409
+          ],
+          "sensitivity_bright_dm2": [
+            0.6188,
+            0.526,
+            0.7188
+          ],
+          "sensitivity_dark_dm2": [
+            0.4,
+            0.0,
+            0.5
+          ]
+        },
+        "vascular": {
+          "specificity_dark_controls": [
+            0.9397,
+            0.873,
+            1.0
+          ],
+          "specificity_bright_controls": [
+            0.1419,
+            0.0215,
+            0.2151
+          ],
+          "sensitivity_bright_dm2": [
+            0.7958,
+            0.6198,
+            0.9219
+          ],
+          "sensitivity_dark_dm2": [
+            0.0333,
+            0.0,
+            0.1667
+          ]
+        }
+      }
+    },
+    "best_single_model": {
+      "feature_set": "vascular",
+      "model": "adaboost",
+      "accuracy_mean": 0.7226,
+      "accuracy_std": 0.0809,
+      "accuracy_interval_95_by_person": [
+        0.6306,
+        0.8088
+      ]
+    },
+    "accuracy_change_under_photometric_variants": {
+      "brightness_high": {
+        "mean_change": -0.0256,
+        "largest_drop": -0.0698,
+        "largest_gain": 0.0287
+      },
+      "brightness_low": {
+        "mean_change": -0.0288,
+        "largest_drop": -0.1493,
+        "largest_gain": 0.0422
+      },
+      "contrast_high": {
+        "mean_change": -0.0118,
+        "largest_drop": -0.0641,
+        "largest_gain": 0.0286
+      },
+      "contrast_low": {
+        "mean_change": -0.0052,
+        "largest_drop": -0.0957,
+        "largest_gain": 0.0523
+      }
+    }
+  },
+  "curated": {
+    "all": {
+      "photographs_by_label": {
+        "0": 55,
+        "1": 42
+      },
+      "people_by_label": {
+        "0": 43,
+        "1": 32
+      },
+      "majority_class_accuracy": 0.567,
+      "iris_descriptors": {
+        "all": {
+          "accuracy": [
+            0.6918,
+            0.6158,
+            0.7461
+          ],
+          "balanced_accuracy": [
+            0.6934,
+            0.6095,
+            0.7588
+          ],
+          "sensitivity": [
+            0.7128,
+            0.5704,
+            0.863
+          ],
+          "specificity": [
+            0.6739,
+            0.6485,
+            0.7091
+          ]
+        },
+        "classic": {
+          "accuracy": [
+            0.6981,
+            0.65,
+            0.7567
+          ],
+          "balanced_accuracy": [
+            0.6999,
+            0.6469,
+            0.7712
+          ],
+          "sensitivity": [
+            0.7198,
+            0.6333,
+            0.888
+          ],
+          "specificity": [
+            0.68,
+            0.6545,
+            0.7212
+          ]
+        },
+        "geometry": {
+          "accuracy": [
+            0.689,
+            0.6535,
+            0.7088
+          ],
+          "balanced_accuracy": [
+            0.6799,
+            0.6401,
+            0.708
+          ],
+          "sensitivity": [
+            0.6107,
+            0.5056,
+            0.7009
+          ],
+          "specificity": [
+            0.7491,
+            0.7152,
+            0.8242
+          ]
+        },
+        "morphology": {
+          "accuracy": [
+            0.5808,
+            0.5489,
+            0.6154
+          ],
+          "balanced_accuracy": [
+            0.5677,
+            0.5377,
+            0.603
+          ],
+          "sensitivity": [
+            0.4833,
+            0.4102,
+            0.5593
+          ],
+          "specificity": [
+            0.6521,
+            0.5879,
+            0.7273
+          ]
+        },
+        "vascular": {
+          "accuracy": [
+            0.6811,
+            0.6237,
+            0.7335
+          ],
+          "balanced_accuracy": [
+            0.6836,
+            0.6176,
+            0.7369
+          ],
+          "sensitivity": [
+            0.7041,
+            0.5685,
+            0.8028
+          ],
+          "specificity": [
+            0.663,
+            0.6121,
+            0.7091
+          ]
+        }
+      },
+      "controls": {
+        "background": {
+          "accuracy": [
+            0.7179,
+            0.6123,
+            0.7704
+          ],
+          "balanced_accuracy": [
+            0.723,
+            0.6009,
+            0.7881
+          ],
+          "sensitivity": [
+            0.7672,
+            0.5231,
+            0.9278
+          ],
+          "specificity": [
+            0.6788,
+            0.6485,
+            0.703
+          ]
+        },
+        "exposure": {
+          "accuracy": [
+            0.7505,
+            0.6428,
+            0.8153
+          ],
+          "balanced_accuracy": [
+            0.7554,
+            0.6305,
+            0.8309
+          ],
+          "sensitivity": [
+            0.8006,
+            0.5519,
+            0.9528
+          ],
+          "specificity": [
+            0.7103,
+            0.7091,
+            0.7152
+          ]
+        },
+        "pupil": {
+          "accuracy": [
+            0.7333,
+            0.7286,
+            0.7432
+          ],
+          "balanced_accuracy": [
+            0.7364,
+            0.7247,
+            0.751
+          ],
+          "sensitivity": [
+            0.7624,
+            0.6917,
+            0.8417
+          ],
+          "specificity": [
+            0.7103,
+            0.6545,
+            0.7576
+          ]
+        }
+      }
+    },
+    "bright_only": {
+      "photographs_by_label": {
+        "0": 17,
+        "1": 40
+      },
+      "people_by_label": {
+        "0": 15,
+        "1": 30
+      },
+      "majority_class_accuracy": 0.7018,
+      "iris_descriptors": {
+        "all": {
+          "accuracy": [
+            0.5678,
+            0.4682,
+            0.6783
+          ],
+          "balanced_accuracy": [
+            0.4378,
+            0.3528,
+            0.5361
+          ],
+          "sensitivity": [
+            0.7567,
+            0.5917,
+            0.9333
+          ],
+          "specificity": [
+            0.1189,
+            0.0,
+            0.3111
+          ]
+        },
+        "classic": {
+          "accuracy": [
+            0.5678,
+            0.4793,
+            0.6616
+          ],
+          "balanced_accuracy": [
+            0.4433,
+            0.3653,
+            0.493
+          ],
+          "sensitivity": [
+            0.75,
+            0.5833,
+            0.9417
+          ],
+          "specificity": [
+            0.1367,
+            0.0,
+            0.3333
+          ]
+        },
+        "geometry": {
+          "accuracy": [
+            0.5846,
+            0.5652,
+            0.6354
+          ],
+          "balanced_accuracy": [
+            0.4819,
+            0.4125,
+            0.55
+          ],
+          "sensitivity": [
+            0.7283,
+            0.6167,
+            0.85
+          ],
+          "specificity": [
+            0.2356,
+            0.0167,
+            0.4833
+          ]
+        },
+        "morphology": {
+          "accuracy": [
+            0.6029,
+            0.5566,
+            0.6556
+          ],
+          "balanced_accuracy": [
+            0.4956,
+            0.4612,
+            0.5278
+          ],
+          "sensitivity": [
+            0.7633,
+            0.625,
+            0.8917
+          ],
+          "specificity": [
+            0.2278,
+            0.0556,
+            0.4056
+          ]
+        },
+        "vascular": {
+          "accuracy": [
+            0.5305,
+            0.4803,
+            0.5793
+          ],
+          "balanced_accuracy": [
+            0.4328,
+            0.4083,
+            0.4625
+          ],
+          "sensitivity": [
+            0.6733,
+            0.5583,
+            0.8
+          ],
+          "specificity": [
+            0.1922,
+            0.0556,
+            0.35
+          ]
+        }
+      },
+      "controls": {
+        "background": {
+          "accuracy": [
+            0.5458,
+            0.4561,
+            0.6737
+          ],
+          "balanced_accuracy": [
+            0.4217,
+            0.3847,
+            0.4834
+          ],
+          "sensitivity": [
+            0.7233,
+            0.5583,
+            0.95
+          ],
+          "specificity": [
+            0.12,
+            0.0167,
+            0.2111
+          ]
+        },
+        "exposure": {
+          "accuracy": [
+            0.5076,
+            0.3859,
+            0.6606
+          ],
+          "balanced_accuracy": [
+            0.3753,
+            0.3028,
+            0.4708
+          ],
+          "sensitivity": [
+            0.7017,
+            0.4833,
+            0.9417
+          ],
+          "specificity": [
+            0.0489,
+            0.0,
+            0.1556
+          ]
+        },
+        "pupil": {
+          "accuracy": [
+            0.5761,
+            0.4434,
+            0.6859
+          ],
+          "balanced_accuracy": [
+            0.4861,
+            0.4055,
+            0.5153
+          ],
+          "sensitivity": [
+            0.7067,
+            0.5,
+            0.9667
+          ],
+          "specificity": [
+            0.2656,
+            0.0222,
+            0.5056
+          ]
+        }
+      }
+    },
+    "women_only": {
+      "photographs_by_label": {
+        "0": 26,
+        "1": 42
+      },
+      "people_by_label": {
+        "0": 21,
+        "1": 32
+      },
+      "majority_class_accuracy": 0.6176,
+      "iris_descriptors": {
+        "all": {
+          "accuracy": [
+            0.7482,
+            0.7161,
+            0.7799
+          ],
+          "balanced_accuracy": [
+            0.7176,
+            0.6953,
+            0.7469
+          ],
+          "sensitivity": [
+            0.8481,
+            0.7861,
+            0.9037
+          ],
+          "specificity": [
+            0.5871,
+            0.5533,
+            0.6067
+          ]
+        },
+        "classic": {
+          "accuracy": [
+            0.7551,
+            0.7011,
+            0.789
+          ],
+          "balanced_accuracy": [
+            0.7235,
+            0.677,
+            0.7577
+          ],
+          "sensitivity": [
+            0.8589,
+            0.7852,
+            0.8954
+          ],
+          "specificity": [
+            0.588,
+            0.5533,
+            0.62
+          ]
+        },
+        "geometry": {
+          "accuracy": [
+            0.7248,
+            0.6656,
+            0.7458
+          ],
+          "balanced_accuracy": [
+            0.702,
+            0.6399,
+            0.7309
+          ],
+          "sensitivity": [
+            0.808,
+            0.762,
+            0.8769
+          ],
+          "specificity": [
+            0.596,
+            0.5133,
+            0.6822
+          ]
+        },
+        "morphology": {
+          "accuracy": [
+            0.6182,
+            0.5744,
+            0.6476
+          ],
+          "balanced_accuracy": [
+            0.5879,
+            0.5426,
+            0.6097
+          ],
+          "sensitivity": [
+            0.7141,
+            0.6278,
+            0.8009
+          ],
+          "specificity": [
+            0.4618,
+            0.3711,
+            0.5911
+          ]
+        },
+        "vascular": {
+          "accuracy": [
+            0.7233,
+            0.6571,
+            0.7788
+          ],
+          "balanced_accuracy": [
+            0.6867,
+            0.6221,
+            0.7725
+          ],
+          "sensitivity": [
+            0.8428,
+            0.7731,
+            0.8954
+          ],
+          "specificity": [
+            0.5307,
+            0.4222,
+            0.7356
+          ]
+        }
+      },
+      "controls": {
+        "background": {
+          "accuracy": [
+            0.762,
+            0.6784,
+            0.8048
+          ],
+          "balanced_accuracy": [
+            0.739,
+            0.6587,
+            0.7777
+          ],
+          "sensitivity": [
+            0.8495,
+            0.7574,
+            0.913
+          ],
+          "specificity": [
+            0.6285,
+            0.56,
+            0.6867
+          ]
+        },
+        "exposure": {
+          "accuracy": [
+            0.7991,
+            0.7278,
+            0.8531
+          ],
+          "balanced_accuracy": [
+            0.7712,
+            0.7011,
+            0.8264
+          ],
+          "sensitivity": [
+            0.8961,
+            0.8222,
+            0.9528
+          ],
+          "specificity": [
+            0.6462,
+            0.58,
+            0.7
+          ]
+        },
+        "pupil": {
+          "accuracy": [
+            0.757,
+            0.7055,
+            0.7894
+          ],
+          "balanced_accuracy": [
+            0.741,
+            0.693,
+            0.7698
+          ],
+          "sensitivity": [
+            0.8154,
+            0.7528,
+            0.8657
+          ],
+          "specificity": [
+            0.6667,
+            0.6311,
+            0.7378
+          ]
+        }
+      }
+    },
+    "look_of_photograph": {
+      "threshold": 122.76,
+      "photographs": {
+        "bright": {
+          "0": 17,
+          "1": 40
+        },
+        "dark": {
+          "0": 38,
+          "1": 2
+        }
+      },
+      "rule_bright_means_dm2": {
+        "accuracy": 0.8041,
+        "sensitivity": 0.9524,
+        "specificity": 0.6909,
+        "precision": 0.7018,
+        "f1": 0.8081
+      },
+      "hit_rate_by_look": {
+        "all": {
+          "specificity_dark_controls": [
+            0.9211,
+            0.9035,
+            0.9386
+          ],
+          "specificity_bright_controls": [
+            0.1216,
+            0.0392,
+            0.1961
+          ],
+          "sensitivity_bright_dm2": [
+            0.7483,
+            0.6,
+            0.9083
+          ],
+          "sensitivity_dark_dm2": [
+            0.0333,
+            0.0,
+            0.1667
+          ]
+        },
+        "classic": {
+          "specificity_dark_controls": [
+            0.9246,
+            0.9123,
+            0.9386
+          ],
+          "specificity_bright_controls": [
+            0.1333,
+            0.0588,
+            0.2353
+          ],
+          "sensitivity_bright_dm2": [
+            0.7533,
+            0.6667,
+            0.9333
+          ],
+          "sensitivity_dark_dm2": [
+            0.0667,
+            0.0,
+            0.3333
+          ]
+        },
+        "geometry": {
+          "specificity_dark_controls": [
+            0.886,
+            0.8421,
+            0.9474
+          ],
+          "specificity_bright_controls": [
+            0.4431,
+            0.3137,
+            0.549
+          ],
+          "sensitivity_bright_dm2": [
+            0.62,
+            0.5083,
+            0.7167
+          ],
+          "sensitivity_dark_dm2": [
+            0.4,
+            0.3333,
+            0.5
+          ]
+        },
+        "morphology": {
+          "specificity_dark_controls": [
+            0.7877,
+            0.7105,
+            0.8509
+          ],
+          "specificity_bright_controls": [
+            0.349,
+            0.1569,
+            0.451
+          ],
+          "sensitivity_bright_dm2": [
+            0.495,
+            0.4083,
+            0.5917
+          ],
+          "sensitivity_dark_dm2": [
+            0.3333,
+            0.0,
+            0.5
+          ]
+        },
+        "vascular": {
+          "specificity_dark_controls": [
+            0.914,
+            0.8509,
+            0.9737
+          ],
+          "specificity_bright_controls": [
+            0.1019,
+            0.0,
+            0.2353
+          ],
+          "sensitivity_bright_dm2": [
+            0.735,
+            0.5917,
+            0.8417
+          ],
+          "sensitivity_dark_dm2": [
+            0.0333,
+            0.0,
+            0.1667
+          ]
+        }
+      }
+    },
+    "best_single_model": {
+      "feature_set": "classic",
+      "model": "svm",
+      "accuracy_mean": 0.7567,
+      "accuracy_std": 0.109,
+      "accuracy_interval_95_by_person": [
+        0.6562,
+        0.844
+      ]
+    },
+    "accuracy_change_under_photometric_variants": {
+      "brightness_high": {
+        "mean_change": -0.0196,
+        "largest_drop": -0.0896,
+        "largest_gain": 0.0553
+      },
+      "brightness_low": {
+        "mean_change": -0.0302,
+        "largest_drop": -0.1482,
+        "largest_gain": 0.0182
+      },
+      "contrast_high": {
+        "mean_change": -0.0066,
+        "largest_drop": -0.0595,
+        "largest_gain": 0.0444
+      },
+      "contrast_low": {
+        "mean_change": 0.0004,
+        "largest_drop": -0.0661,
+        "largest_gain": 0.0477
+      }
+    }
+  }
+}

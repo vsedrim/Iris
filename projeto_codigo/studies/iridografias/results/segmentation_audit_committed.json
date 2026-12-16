@@ -1,0 +1,59 @@
+{
+  "method": "commit 0efbcc8",
+  "tolerance": 0.1,
+  "photographs": {
+    "all": 210,
+    "0": 122,
+    "1": 88
+  },
+  "photographs_with_reference": {
+    "all": 177,
+    "0": 98,
+    "1": 79
+  },
+  "located": {
+    "all": 210,
+    "0": 122,
+    "1": 88
+  },
+  "accepted": {
+    "all": 192,
+    "0": 111,
+    "1": 81
+  },
+  "accepted_and_right": {
+    "all": 2,
+    "0": 1,
+    "1": 1
+  },
+  "accepted_without_reference": {
+    "all": 31,
+    "0": 22,
+    "1": 9
+  },
+  "right_among_accepted": 0.0104,
+  "right_among_all": 0.0095,
+  "right": {
+    "all": 2,
+    "0": 1,
+    "1": 1
+  },
+  "agreement_located_with_reference": {
+    "photographs": 177,
+    "limbus_radius_within_10_percent": 0.0565,
+    "limbus_centre_within_10_percent": 0.096,
+    "pupil_radius_within_10_percent": 0.1751,
+    "pupil_centre_within_10_percent": 0.0904,
+    "all_four_within_10_percent": 0.0113,
+    "all_four_count": 2
+  },
+  "agreement_accepted_with_reference": {
+    "photographs": 161,
+    "limbus_radius_within_10_percent": 0.0621,
+    "limbus_centre_within_10_percent": 0.1056,
+    "pupil_radius_within_10_percent": 0.1863,
+    "pupil_centre_within_10_percent": 0.0994,
+    "all_four_within_10_percent": 0.0124,
+    "all_four_count": 2
+  }
+}
