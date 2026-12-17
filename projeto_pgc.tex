@@ -18,7 +18,7 @@
 \geometry{a4paper, top=3cm, bottom=2.5cm, left=3cm, right=2.5cm}
 
 \usepackage{graphicx}
-\graphicspath{{./imagens/}}
+\graphicspath{{./imagens/}{./projeto_codigo/studies/iridografias/figures/}}
 \usepackage{float}
 
 \usepackage{amsmath, amssymb}
@@ -121,6 +121,15 @@ o diâmetro é medido em pixels ou como razão pupila/íris, e a largura anular 
 espessura anatômica da íris não pode ser obtida dessas fotografias e deve provir de medição clínica
 externa, com a respectiva fonte registrada. Os correlatos vasculares em RGB também não substituem
 medidas obtidas por AS-OCTA.
+
+Em dezembro de 2026 o fluxo foi testado em um segundo conjunto, de 210 fotografias feitas com câmera
+de iridologia. A segmentação foi refeita para o reflexo do iluminador em anel dessa câmera, e uma
+curadoria automática passou a selecionar as fotografias que atendem aos requisitos do software. A
+conferência dessa segmentação foi feita por leitura de IA, que, medida com erros plantados, ainda não
+valida o contorno da íris.
+Nesse conjunto, a acurácia dos descritores da íris (0,58 a 0,70) não supera a de controles que não
+usam a íris (0,71 a 0,75): a separação entre os grupos decorre das condições de aquisição, e não de
+medidas da íris.
 
 \vspace{0.3cm}
 \noindent\textbf{Palavras-chave:} diabetes mellitus tipo 2; íris; vascularização; diâmetro pupilar;
@@ -418,8 +427,9 @@ biomarcadores médicos (Figura~\ref{fig:pipeline}):
 
 As segmentações são submetidas a controle de qualidade antes da normalização: a borda pupilar deve
 estar contida na borda iridiana, a largura anular deve permanecer positiva em todo o domínio angular,
-as fronteiras devem permanecer dentro da imagem e o escore mínimo de qualidade deve ser atendido.
-Falhas são registradas e excluídas, sem substituição silenciosa de medidas.
+a pupila deve estar inteira na imagem, pelo menos 95\% da área da íris deve estar dentro da imagem e o
+escore mínimo de qualidade deve ser atendido. Um arquivo idêntico ao de outra amostra é excluído como
+repetido. Falhas são registradas e excluídas, sem substituição silenciosa de medidas.
 
 \begin{figure}[H]
 \centering
@@ -480,6 +490,12 @@ Todas as imagens do mesmo indivíduo devem permanecer no mesmo grupo. A publica�
 arquivo foi retratada pelo IEEE \citep{RetractionNotice2023}; portanto, o conjunto legado serve apenas
 à validação operacional e à análise provisória dos rótulos fornecidos. Proveniência, licença,
 consentimento e implicações da retratação ainda precisam ser esclarecidos com o custodiante.
+
+Em dezembro de 2026 foi recebido um segundo conjunto, com 210 fotografias brutas feitas por um
+iridólogo com câmera de iridologia. Ele traz o número da pasta de cada participante, a lateralidade e
+o sexo, mas não traz idade, data da fotografia nem a origem do diagnóstico, de modo que os rótulos
+continuam não verificados. Os testes realizados com esse conjunto estão na
+Seção~\ref{sec:iridografias}.
 
 \subsection{Eixo 1 --- Classificação por vascularização}
 O grupo vascular implementado calcula \emph{vesselness} de Frangi sobre o escurecimento do canal
@@ -601,7 +617,10 @@ Por envolver imagens associadas a uma condição de saúde (DM2), o trabalho obs
 integridade em pesquisa e de proteção de dados. Antes de qualquer divulgação, a proveniência, a
 licença de uso, a anonimização e a base legal do conjunto devem ser documentadas. O arquivo legado
 atual não contém informação suficiente para comprovar esses requisitos e, por isso, permanece restrito
-à validação operacional local.
+à validação operacional local. As fotografias do segundo conjunto (Seção~\ref{sec:iridografias}) são
+dados pessoais sensíveis cedidos por terceiro, e as condições de consentimento e de uso não foram
+informadas; elas permanecem em armazenamento local, e o repositório do projeto contém apenas
+contagens, médias e figuras sem imagens de participantes.
 Não se realizam procedimentos clínicos nem se emitem diagnósticos individuais: os modelos são avaliados
 exclusivamente em nível de pesquisa, com finalidade exploratória. Caso etapas futuras demandem a
 aquisição de novas imagens em ambiente clínico, prevê-se a submissão a Comitê de Ética em Pesquisa
@@ -609,6 +628,225 @@ aquisição de novas imagens em ambiente clínico, prevê-se a submissão a Comi
 nº~466/2012 e com a Lei Geral de Proteção de Dados (LGPD, Lei nº~13.709/2018). Ressalta-se, ademais,
 que a iridologia não constitui método diagnóstico reconhecido pela medicina, de modo que os resultados
 deste trabalho não devem ser interpretados como validação de práticas iridológicas.
+
+% ====================== Resultados preliminares ======================
+\section{Resultados Preliminares em Fotografias de Iridologia}
+\label{sec:iridografias}
+
+Em dezembro de 2026 o orientador obteve, com um iridólogo, um segundo conjunto de fotografias. Esta
+seção relata os testes feitos com ele e responde a duas perguntas: que resultados o software obtém
+nessas fotografias e, se forem ruins, se o problema está na qualidade delas; e se é possível uma
+curadoria que selecione as fotografias que atendem aos requisitos do software. Os programas, os
+números agregados e as figuras estão em \texttt{projeto\_codigo/studies/iridografias}. As
+fotografias, os manifestos e as predições por amostra não são versionados.
+
+\subsection{Conjunto recebido}
+São 210 arquivos JPEG de $2560 \times 1920$ pixels, sem metadados de aquisição, em 105 pastas com
+uma fotografia de cada olho (Tabela~\ref{tab:irido-conjunto}). Duas planilhas informam o número da
+pasta, o sexo e, no grupo de diabetes, o tipo. Não há idade, data da fotografia nem origem do
+diagnóstico. Por isso os rótulos são tratados como reportados, e o texto fala em ``DM2 relatado''.
+
+\begin{table}[H]
+\centering
+\caption{Conjunto de fotografias de iridologia, como recebido.}
+\label{tab:irido-conjunto}
+\small
+\begin{tabular}{p{8.2cm}cc}
+\toprule
+ & \textbf{Controle} & \textbf{DM2 relatado} \\
+\midrule
+Pastas & 61 & 44 \\
+Fotografias & 122 & 88 \\
+Arquivos repetidos & 0 & 7 \\
+Pessoas distintas, unidas as pastas que compartilham arquivo & 61 & 40 \\
+Mulheres / homens, segundo as planilhas & 32 / 29 & 44 / 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Três propriedades do conjunto condicionam os resultados. Sete arquivos são idênticos, byte a byte, a
+um arquivo guardado em outra pasta do grupo DM2: três pastas são cópia integral de outra e uma quarta
+repete um olho. Para que a mesma imagem não apareça no treino e no teste, as pastas que compartilham
+arquivo recebem o mesmo identificador de pessoa, e a cópia é excluída. Todas as participantes do
+grupo DM2 são mulheres, enquanto o controle tem mulheres e homens. Por fim, o rótulo vem da planilha
+do iridólogo, sem fonte clínica.
+
+\subsection{Segmentação}
+O segmentador então disponível foi aplicado às 210 fotografias sem alteração. Ele aprovou 192 em seu
+controle de qualidade, mas marcava outra coisa. Nas 157 aprovadas em que a comparação é possível, os
+círculos coincidem com os do segmentador novo em apenas duas, e em 147 pelo menos um deles difere em
+mais de 25\% do raio da íris. A causa principal não é a qualidade das fotografias, e sim o
+tipo de câmera. O iluminador em anel de LED deixa sobre a córnea uma circunferência fina e brilhante,
+de raio próximo ao da pupila, e um véu azulado em seu interior, de modo que a pupila deixa de ser a
+região mais escura da imagem. Além disso, é comum haver clarão de um lado do olho e sombra do outro,
+o que deixa o limbo com contraste de um só lado, e a íris frequentemente está descentrada ou cortada
+pelo quadro.
+
+O segmentador foi refeito para essas condições (\texttt{iris\_dm2.segmentation}). Os reflexos são
+mascarados antes de qualquer medida. A pupila é procurada primeiro, no canal vermelho, em que ela
+permanece mais escura do que a íris mesmo sob o véu. O limbo é procurado em torno da pupila, nos arcos
+laterais, e pode ser localizado por um lado só. Para esta câmera, informa-se ao programa que o raio
+da íris fica entre 0,25 e 0,42 do lado maior da fotografia. A Figura~\ref{fig:irido-segmentacao} e a
+Tabela~\ref{tab:irido-segmentacao} resumem o resultado.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig2_segmentacao_antes_depois.png}
+\caption{Segmentação das 210 fotografias antes e depois da mudança, segundo a leitura por IA dos
+círculos, e sensibilidade medida dessa leitura. O contorno da íris não ficou validado.}
+\label{fig:irido-segmentacao}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Fotografias em que a leitura por IA dos círculos não viu erro. Os números são contagens, e
+não taxas de acerto: a leitura aponta a maior parte dos erros plantados na pupila, mas menos da
+metade dos plantados no contorno da íris.}
+\label{tab:irido-segmentacao}
+\small
+\begin{tabular}{p{6.4cm}ccc}
+\toprule
+ & \textbf{Controle} & \textbf{DM2 relatado} & \textbf{Total} \\
+\midrule
+Nas 210 fotografias, antes do controle de qualidade & 91 de 122 & 82 de 88 & 173 de 210 \\
+Nas aprovadas pelo controle de qualidade (processáveis) & 67 de 73 & 65 de 66 & 132 de 139 \\
+Nas aprovadas em todos os requisitos (curadas) & 49 de 55 & 41 de 42 & 90 de 97 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A leitura da Tabela~\ref{tab:irido-segmentacao} foi feita por um assistente de IA (GitHub Copilot),
+sobre folhas com os círculos desenhados nas fotografias. Não há anotação de especialista, e nenhuma
+pessoa revisou as fotografias. Para medir quanto essa leitura enxerga, ela foi refeita às cegas: os
+quadros aparecem em ordem aleatória, com código anônimo e sem o grupo, e entre eles há cópias em que
+um dos círculos foi deslocado ou redimensionado de propósito, em 15\% ou 25\% do raio da íris. A
+fração desses erros plantados que o leitor aponta é a sensibilidade da leitura. Fixou-se de antemão
+que os vereditos só valeriam como conferência se a leitura apontasse 75\% dos erros plantados em cada
+círculo.
+
+Na leitura ampliada em torno da íris, foram apontados 10 dos 12 erros plantados na pupila (4 de 6
+com 15\% e 6 de 6 com 25\%) e 11 dos 24 plantados no contorno da íris (2 de 12 e 9 de 12). O mínimo
+foi atingido para a pupila, e não para o contorno. A leitura por IA, portanto, não valida a
+segmentação: o critério de centro e raio a até 10\% do raio da íris não está conferido. As três
+leituras completas das 210 fotografias (a primeira, sem erros plantados, e duas às cegas) concordam,
+duas a duas, em 89\% a 91\% delas, e em 155 nenhuma viu erro. Fica pendente a revisão de uma amostra
+por uma pessoa, com as mesmas folhas e a mesma pontuação.
+
+\subsection{Curadoria}
+A qualidade propriamente dita é tratada por uma curadoria automática (comando \texttt{curate}), com
+requisitos fixos que leem apenas a fotografia e nunca o rótulo: qualidade mínima da segmentação; pelo
+menos 95\% da área da íris dentro da imagem; no máximo 20\% do anel da íris lavado por clarão e 25\%
+sob reflexo; borda da pupila legível em pelo menos 60\% das direções e borda da íris em pelo menos
+50\% das direções laterais; e arquivo não repetido. Os limites foram fixados antes de qualquer
+avaliação de classificação.
+
+Chamam-se aqui \emph{processáveis} as 139 fotografias que passam apenas no controle de qualidade da
+segmentação e \emph{curadas} as 97 que atendem a todos os requisitos (55 de controle e 42 de DM2
+relatado, de 75 das 101 pessoas). Cada exclusão é registrada com o motivo
+(Figura~\ref{fig:irido-motivos}). Nas fotografias de controle predomina o pouco contraste das bordas;
+nas de DM2 relatado, o clarão sobre a íris.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{fig4_motivos_exclusao.png}
+\caption{Requisitos não atendidos pelas fotografias excluídas da curadoria, por grupo. Uma fotografia
+pode deixar de atender a mais de um requisito.}
+\label{fig:irido-motivos}
+\end{figure}
+
+\subsection{Classificação e controles de aquisição}
+Aplicou-se o protocolo do projeto sem mudança: cinco classificadores, os três eixos e o baseline
+clássico, validação cruzada estratificada e agrupada por pessoa, com cinco \textit{folds} e três
+sementes. A Tabela~\ref{tab:irido-classificacao} traz a acurácia nos dois conjuntos. As linhas de
+controle usam descritores que não contêm tecido da íris: estatísticas de cor da fotografia inteira,
+da região fora da íris e do interior da pupila. A regra da penúltima linha, sem treino, chama de DM2
+toda fotografia de aspecto claro.
+
+\begin{table}[H]
+\centering
+\caption{Acurácia no conjunto de fotografias de iridologia: média dos cinco classificadores e, entre
+parênteses, do pior ao melhor. Validação cruzada agrupada por pessoa, com cinco \textit{folds} e três
+sementes.}
+\label{tab:irido-classificacao}
+\small
+\begin{tabular}{lcc}
+\toprule
+\textbf{Descritores} & \textbf{Processáveis} & \textbf{Curadas} \\
+ & 73 controle + 66 DM2 & 55 controle + 42 DM2 \\
+\midrule
+Eixo 1 --- vascularização & 0,68 (0,61--0,72) & 0,68 (0,62--0,73) \\
+Eixo 2 --- pupila e íris & 0,63 (0,58--0,67) & 0,69 (0,65--0,71) \\
+Eixo 3 --- morfologia & 0,60 (0,54--0,63) & 0,58 (0,55--0,62) \\
+Baseline clássico & 0,67 (0,62--0,71) & 0,70 (0,65--0,76) \\
+Todos os descritores & 0,66 (0,61--0,71) & 0,69 (0,62--0,75) \\
+\midrule
+Controle: exposição da fotografia & 0,72 (0,62--0,78) & 0,75 (0,64--0,82) \\
+Controle: fundo, fora da íris & 0,72 (0,64--0,76) & 0,72 (0,61--0,77) \\
+Controle: cor da pupila & 0,71 (0,70--0,73) & 0,73 (0,73--0,74) \\
+Regra ``fotografia clara = DM2'' & 0,76 & 0,80 \\
+\midrule
+Responder sempre a classe majoritária & 0,53 & 0,57 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Os descritores da íris ficam entre 0,58 e 0,70, acima da classe majoritária, mas os controles sem
+íris alcançam de 0,71 a 0,75, e a regra do aspecto, 0,76 e 0,80. A explicação está na aquisição. O
+brilho médio da fotografia inteira é $131 \pm 27$ nas fotografias de controle e $160 \pm 10$ nas de
+DM2 relatado e, sozinho, separa os grupos com área sob a curva ROC de 0,77 (0,83 nas curadas). As
+fotografias têm dois aspectos, escuro e claro, aqui separados pelo limiar de Otsu sobre esse brilho,
+sem uso do rótulo. Entre as processáveis, o aspecto escuro reúne 42 fotografias de controle e 2 de
+DM2 relatado; o claro, 31 de controle e 64 de DM2 relatado. Os classificadores acompanham o aspecto
+(Figura~\ref{fig:irido-aspecto}): com os descritores de textura e cor, cerca de nove em cada dez
+fotografias claras de controle são classificadas como DM2.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig8_aspecto_da_foto.png}
+\caption{Fração das fotografias processáveis classificadas no grupo certo, separadas pelo grupo e
+pelo aspecto da fotografia. Barra: média dos cinco classificadores; traço: do pior ao melhor.}
+\label{fig:irido-aspecto}
+\end{figure}
+
+Quando a avaliação é repetida apenas com as fotografias claras, em que os dois grupos têm o mesmo
+aspecto, a acurácia balanceada (média de sensibilidade e especificidade) dos descritores da íris fica
+entre 0,43 e 0,51, isto é, em torno do acaso (Figura~\ref{fig:irido-controles}). Repetida apenas
+entre mulheres, porque não há homens no grupo DM2, a avaliação mantém o quadro: os descritores da
+íris alcançam de 0,62 a 0,76 e os controles sem íris, de 0,74 a 0,80. É o tipo de atalho descrito por
+\citet{Zech2018} em radiografias de tórax, em que o classificador aprende a origem da imagem em vez
+da doença.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig6_controles_processable.png}
+\caption{Acurácia dos descritores da íris e dos controles sem íris nas fotografias processáveis: em
+todas, apenas nas de aspecto claro e apenas nas de mulheres. A linha tracejada marca a acurácia de
+responder sempre a classe majoritária.}
+\label{fig:irido-controles}
+\end{figure}
+
+\subsection{Leitura dos resultados}
+As duas perguntas têm resposta. O resultado ruim do software original vinha sobretudo do tipo de
+câmera. O segmentador novo foi escrito para ela e, na leitura por IA, não mostrou erro em 132 das 139
+fotografias que aprova, mas a exatidão do contorno da íris ainda não está conferida. A qualidade das
+fotografias é medida pela curadoria, que aproveita 46\% delas. A classificação, porém, não sustenta
+nenhuma conclusão sobre DM2: neste
+conjunto ela reflete como cada grupo foi fotografado. A amostra de fotografias de mesmo aspecto é
+pequena (18 pessoas de controle entre as processáveis), de modo que o resultado não demonstra
+ausência de sinal na íris; mostra que este conjunto não permite observá-lo.
+
+Para uma nova coleta, recomenda-se fotografar os dois grupos na mesma sessão ou com o mesmo ajuste de
+câmera e de iluminação, registrando a sessão de cada fotografia; confirmar se as pastas com arquivos
+idênticos são da mesma pessoa; informar idade, sexo e origem do diagnóstico, incluindo homens com DM2
+ou pareando os controles; e enquadrar a íris inteira, sem clarão sobre ela.
+
+O novo segmentador foi feito para a câmera com anel de LED e não é um segmentador geral. Em outra
+base, de
+323 fotografias com geometria de referência independente, ele acerta 71\% das fotografias, contra
+87\% do localizador desenvolvido para aquelas fotografias em um projeto paralelo de iniciação
+científica. Os divisores do escore de qualidade e a faixa de raio da íris foram escolhidos sobre as
+mesmas 210 fotografias. Os demais limites e os comandos para reproduzir os números estão em
+\texttt{projeto\_codigo/studies/iridografias/README.md}.
 
 % ====================== Cronograma ======================
 \section{Cronograma}
@@ -660,6 +898,9 @@ O projeto tem caráter exploratório e prevê os seguintes resultados:
     reprodutíveis e comparação com anotações humanas;
     \item uma \textbf{reavaliação da base legada}, limitada aos rótulos reportados e aos eixos que
     seus dados permitem executar, mantendo o baseline clássico como controle;
+    \item uma \textbf{avaliação em fotografias de câmera de iridologia}, com segmentação tolerante ao
+    reflexo do iluminador, curadoria automática das fotografias e controles de aquisição, cujos
+    primeiros resultados estão na Seção~\ref{sec:iridografias};
     \item um fluxo computacional que registra dados, parâmetros, divisões e resultados e que pode ser
     reaplicado quando uma base clinicamente verificável estiver disponível.
 \end{itemize}
