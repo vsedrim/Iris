@@ -24,8 +24,10 @@ clínicas.
 Em dezembro de 2026 o pipeline foi testado em 210 fotografias feitas com câmera de iridologia
 (anel de LED):
 
-- o segmentador novo localiza a pupila e a íris nessas fotos: a parcela das fotos aprovadas com a
-  segmentação no lugar certo foi de 1% para 96%;
+- o segmentador anterior não servia para essas fotos (coincide com o novo em 2 de 157), e o novo
+  foi escrito para essa câmera: numa leitura dos círculos feita por IA, às cegas, não se viu erro
+  em 132 das 139 fotos aprovadas. Essa leitura acha erros plantados na pupila (10 de 12), mas não
+  valida o contorno da íris (11 de 24), e falta a revisão por uma pessoa;
 - a curadoria automática (`iris-dm2 curate`) seleciona as 97 fotos que atendem aos requisitos do
   software e registra o motivo de cada exclusão;
 - os descritores da íris chegam a 0,58–0,70 de acurácia, mas um controle que só vê a exposição da

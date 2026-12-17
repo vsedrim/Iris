@@ -1,0 +1,964 @@
+{
+  "tolerance": 0.1,
+  "readers": {
+    "reader_a": {
+      "tiles": 242,
+      "tiles_read": 242,
+      "tiles_with_invalid_answer": 0,
+      "planted_errors": {
+        "planted": 32,
+        "flagged": 18,
+        "naming_the_changed_circle": 15,
+        "unsure": 0,
+        "by_size": {
+          "0.15": {
+            "planted": 16,
+            "flagged": 8,
+            "naming_the_changed_circle": 6,
+            "unsure": 0
+          },
+          "0.25": {
+            "planted": 16,
+            "flagged": 10,
+            "naming_the_changed_circle": 9,
+            "unsure": 0
+          }
+        },
+        "by_kind": {
+          "limbus_radius": {
+            "planted": 8,
+            "flagged": 3,
+            "naming_the_changed_circle": 3,
+            "unsure": 0
+          },
+          "limbus_centre": {
+            "planted": 8,
+            "flagged": 1,
+            "naming_the_changed_circle": 0,
+            "unsure": 0
+          },
+          "pupil_radius": {
+            "planted": 8,
+            "flagged": 8,
+            "naming_the_changed_circle": 8,
+            "unsure": 0
+          },
+          "pupil_centre": {
+            "planted": 8,
+            "flagged": 6,
+            "naming_the_changed_circle": 4,
+            "unsure": 0
+          }
+        },
+        "by_circle_and_size": {
+          "pupil": {
+            "0.15": {
+              "planted": 8,
+              "flagged": 7,
+              "naming_the_changed_circle": 5,
+              "unsure": 0
+            },
+            "0.25": {
+              "planted": 8,
+              "flagged": 7,
+              "naming_the_changed_circle": 7,
+              "unsure": 0
+            }
+          },
+          "limbus": {
+            "0.15": {
+              "planted": 8,
+              "flagged": 1,
+              "naming_the_changed_circle": 1,
+              "unsure": 0
+            },
+            "0.25": {
+              "planted": 8,
+              "flagged": 3,
+              "naming_the_changed_circle": 2,
+              "unsure": 0
+            }
+          }
+        },
+        "by_circle_and_size_where_the_unchanged_circles_were_read_ok": {
+          "pupil": {
+            "0.15": {
+              "planted": 8,
+              "flagged": 7,
+              "naming_the_changed_circle": 5,
+              "unsure": 0
+            },
+            "0.25": {
+              "planted": 7,
+              "flagged": 6,
+              "naming_the_changed_circle": 6,
+              "unsure": 0
+            }
+          },
+          "limbus": {
+            "0.15": {
+              "planted": 8,
+              "flagged": 1,
+              "naming_the_changed_circle": 1,
+              "unsure": 0
+            },
+            "0.25": {
+              "planted": 7,
+              "flagged": 3,
+              "naming_the_changed_circle": 2,
+              "unsure": 0
+            }
+          }
+        }
+      },
+      "photographs_read": 210,
+      "photographs_by_verdict": {
+        "ok": 168,
+        "pupil": 13,
+        "limbus": 18,
+        "both": 6,
+        "unsure": 5
+      },
+      "repeated_files": {
+        "groups": 7,
+        "same_verdict": 5
+      }
+    },
+    "reader_b": {
+      "tiles": 242,
+      "tiles_read": 72,
+      "tiles_with_invalid_answer": 0,
+      "planted_errors": {
+        "planted": 14,
+        "flagged": 10,
+        "naming_the_changed_circle": 9,
+        "unsure": 0,
+        "by_size": {
+          "0.15": {
+            "planted": 5,
+            "flagged": 3,
+            "naming_the_changed_circle": 2,
+            "unsure": 0
+          },
+          "0.25": {
+            "planted": 9,
+            "flagged": 7,
+            "naming_the_changed_circle": 7,
+            "unsure": 0
+          }
+        },
+        "by_kind": {
+          "limbus_radius": {
+            "planted": 2,
+            "flagged": 2,
+            "naming_the_changed_circle": 2,
+            "unsure": 0
+          },
+          "limbus_centre": {
+            "planted": 6,
+            "flagged": 2,
+            "naming_the_changed_circle": 2,
+            "unsure": 0
+          },
+          "pupil_radius": {
+            "planted": 3,
+            "flagged": 3,
+            "naming_the_changed_circle": 3,
+            "unsure": 0
+          },
+          "pupil_centre": {
+            "planted": 3,
+            "flagged": 3,
+            "naming_the_changed_circle": 2,
+            "unsure": 0
+          }
+        },
+        "by_circle_and_size": {
+          "pupil": {
+            "0.15": {
+              "planted": 3,
+              "flagged": 3,
+              "naming_the_changed_circle": 2,
+              "unsure": 0
+            },
+            "0.25": {
+              "planted": 3,
+              "flagged": 3,
+              "naming_the_changed_circle": 3,
+              "unsure": 0
+            }
+          },
+          "limbus": {
+            "0.15": {
+              "planted": 2,
+              "flagged": 0,
+              "naming_the_changed_circle": 0,
+              "unsure": 0
+            },
+            "0.25": {
+              "planted": 6,
+              "flagged": 4,
+              "naming_the_changed_circle": 4,
+              "unsure": 0
+            }
+          }
+        },
+        "by_circle_and_size_where_the_unchanged_circles_were_read_ok": {
+          "pupil": {
+            "0.15": {
+              "planted": 0,
+              "flagged": 0,
+              "naming_the_changed_circle": 0,
+              "unsure": 0
+            },
+            "0.25": {
+              "planted": 2,
+              "flagged": 2,
+              "naming_the_changed_circle": 2,
+              "unsure": 0
+            }
+          },
+          "limbus": {
+            "0.15": {
+              "planted": 0,
+              "flagged": 0,
+              "naming_the_changed_circle": 0,
+              "unsure": 0
+            },
+            "0.25": {
+              "planted": 0,
+              "flagged": 0,
+              "naming_the_changed_circle": 0,
+              "unsure": 0
+            }
+          }
+        }
+      },
+      "photographs_read": 58,
+      "photographs_by_verdict": {
+        "ok": 41,
+        "pupil": 2,
+        "limbus": 11,
+        "both": 4,
+        "unsure": 0
+      },
+      "repeated_files": {
+        "groups": 0,
+        "same_verdict": 0
+      }
+    },
+    "reader_z": {
+      "tiles": 246,
+      "tiles_read": 246,
+      "tiles_with_invalid_answer": 0,
+      "planted_errors": {
+        "planted": 36,
+        "flagged": 21,
+        "naming_the_changed_circle": 21,
+        "unsure": 1,
+        "by_size": {
+          "0.15": {
+            "planted": 18,
+            "flagged": 6,
+            "naming_the_changed_circle": 6,
+            "unsure": 1
+          },
+          "0.25": {
+            "planted": 18,
+            "flagged": 15,
+            "naming_the_changed_circle": 15,
+            "unsure": 0
+          }
+        },
+        "by_kind": {
+          "limbus_radius": {
+            "planted": 12,
+            "flagged": 6,
+            "naming_the_changed_circle": 6,
+            "unsure": 0
+          },
+          "limbus_centre": {
+            "planted": 12,
+            "flagged": 5,
+            "naming_the_changed_circle": 5,
+            "unsure": 1
+          },
+          "pupil_radius": {
+            "planted": 6,
+            "flagged": 6,
+            "naming_the_changed_circle": 6,
+            "unsure": 0
+          },
+          "pupil_centre": {
+            "planted": 6,
+            "flagged": 4,
+            "naming_the_changed_circle": 4,
+            "unsure": 0
+          }
+        },
+        "by_circle_and_size": {
+          "pupil": {
+            "0.15": {
+              "planted": 6,
+              "flagged": 4,
+              "naming_the_changed_circle": 4,
+              "unsure": 0
+            },
+            "0.25": {
+              "planted": 6,
+              "flagged": 6,
+              "naming_the_changed_circle": 6,
+              "unsure": 0
+            }
+          },
+          "limbus": {
+            "0.15": {
+              "planted": 12,
+              "flagged": 2,
+              "naming_the_changed_circle": 2,
+              "unsure": 1
+            },
+            "0.25": {
+              "planted": 12,
+              "flagged": 9,
+              "naming_the_changed_circle": 9,
+              "unsure": 0
+            }
+          }
+        },
+        "by_circle_and_size_where_the_unchanged_circles_were_read_ok": {
+          "pupil": {
+            "0.15": {
+              "planted": 6,
+              "flagged": 4,
+              "naming_the_changed_circle": 4,
+              "unsure": 0
+            },
+            "0.25": {
+              "planted": 5,
+              "flagged": 5,
+              "naming_the_changed_circle": 5,
+              "unsure": 0
+            }
+          },
+          "limbus": {
+            "0.15": {
+              "planted": 11,
+              "flagged": 2,
+              "naming_the_changed_circle": 2,
+              "unsure": 0
+            },
+            "0.25": {
+              "planted": 11,
+              "flagged": 8,
+              "naming_the_changed_circle": 8,
+              "unsure": 0
+            }
+          }
+        }
+      },
+      "photographs_read": 210,
+      "photographs_by_verdict": {
+        "ok": 173,
+        "pupil": 11,
+        "limbus": 15,
+        "both": 8,
+        "unsure": 3
+      },
+      "repeated_files": {
+        "groups": 7,
+        "same_verdict": 7
+      }
+    },
+    "reader_zb": {
+      "tiles": 246,
+      "tiles_read": 72,
+      "tiles_with_invalid_answer": 0,
+      "planted_errors": {
+        "planted": 9,
+        "flagged": 4,
+        "naming_the_changed_circle": 4,
+        "unsure": 0,
+        "by_size": {
+          "0.15": {
+            "planted": 5,
+            "flagged": 1,
+            "naming_the_changed_circle": 1,
+            "unsure": 0
+          },
+          "0.25": {
+            "planted": 4,
+            "flagged": 3,
+            "naming_the_changed_circle": 3,
+            "unsure": 0
+          }
+        },
+        "by_kind": {
+          "limbus_radius": {
+            "planted": 3,
+            "flagged": 0,
+            "naming_the_changed_circle": 0,
+            "unsure": 0
+          },
+          "limbus_centre": {
+            "planted": 3,
+            "flagged": 1,
+            "naming_the_changed_circle": 1,
+            "unsure": 0
+          },
+          "pupil_radius": {
+            "planted": 1,
+            "flagged": 1,
+            "naming_the_changed_circle": 1,
+            "unsure": 0
+          },
+          "pupil_centre": {
+            "planted": 2,
+            "flagged": 2,
+            "naming_the_changed_circle": 2,
+            "unsure": 0
+          }
+        },
+        "by_circle_and_size": {
+          "pupil": {
+            "0.15": {
+              "planted": 1,
+              "flagged": 1,
+              "naming_the_changed_circle": 1,
+              "unsure": 0
+            },
+            "0.25": {
+              "planted": 2,
+              "flagged": 2,
+              "naming_the_changed_circle": 2,
+              "unsure": 0
+            }
+          },
+          "limbus": {
+            "0.15": {
+              "planted": 4,
+              "flagged": 0,
+              "naming_the_changed_circle": 0,
+              "unsure": 0
+            },
+            "0.25": {
+              "planted": 2,
+              "flagged": 1,
+              "naming_the_changed_circle": 1,
+              "unsure": 0
+            }
+          }
+        },
+        "by_circle_and_size_where_the_unchanged_circles_were_read_ok": {
+          "pupil": {
+            "0.15": {
+              "planted": 0,
+              "flagged": 0,
+              "naming_the_changed_circle": 0,
+              "unsure": 0
+            },
+            "0.25": {
+              "planted": 0,
+              "flagged": 0,
+              "naming_the_changed_circle": 0,
+              "unsure": 0
+            }
+          },
+          "limbus": {
+            "0.15": {
+              "planted": 1,
+              "flagged": 0,
+              "naming_the_changed_circle": 0,
+              "unsure": 0
+            },
+            "0.25": {
+              "planted": 0,
+              "flagged": 0,
+              "naming_the_changed_circle": 0,
+              "unsure": 0
+            }
+          }
+        }
+      },
+      "photographs_read": 63,
+      "photographs_by_verdict": {
+        "ok": 53,
+        "pupil": 0,
+        "limbus": 5,
+        "both": 5,
+        "unsure": 0
+      },
+      "repeated_files": {
+        "groups": 1,
+        "same_verdict": 1
+      }
+    }
+  },
+  "readers_versus_first_check": {
+    "reader_a": {
+      "photographs": 210,
+      "both_ok": 161,
+      "first_ok_second_not": 16,
+      "first_not_second_ok": 7,
+      "both_not": 26,
+      "agreement": 0.8905,
+      "kappa": 0.6278
+    },
+    "reader_b": {
+      "photographs": 58,
+      "both_ok": 39,
+      "first_ok_second_not": 8,
+      "first_not_second_ok": 2,
+      "both_not": 9,
+      "agreement": 0.8276,
+      "kappa": 0.536
+    },
+    "reader_z": {
+      "photographs": 210,
+      "both_ok": 164,
+      "first_ok_second_not": 13,
+      "first_not_second_ok": 9,
+      "both_not": 24,
+      "agreement": 0.8952,
+      "kappa": 0.6231
+    },
+    "reader_zb": {
+      "photographs": 63,
+      "both_ok": 51,
+      "first_ok_second_not": 2,
+      "first_not_second_ok": 2,
+      "both_not": 8,
+      "agreement": 0.9365,
+      "kappa": 0.7623
+    }
+  },
+  "between_readers": {
+    "reader_a_versus_reader_b": {
+      "photographs": 58,
+      "both_ok": 37,
+      "first_ok_second_not": 8,
+      "first_not_second_ok": 4,
+      "both_not": 9,
+      "agreement": 0.7931,
+      "kappa": 0.4638
+    },
+    "reader_a_versus_reader_z": {
+      "photographs": 210,
+      "both_ok": 161,
+      "first_ok_second_not": 7,
+      "first_not_second_ok": 12,
+      "both_not": 30,
+      "agreement": 0.9095,
+      "kappa": 0.704
+    },
+    "reader_a_versus_reader_zb": {
+      "photographs": 63,
+      "both_ok": 50,
+      "first_ok_second_not": 3,
+      "first_not_second_ok": 3,
+      "both_not": 7,
+      "agreement": 0.9048,
+      "kappa": 0.6434
+    },
+    "reader_b_versus_reader_z": {
+      "photographs": 58,
+      "both_ok": 38,
+      "first_ok_second_not": 3,
+      "first_not_second_ok": 7,
+      "both_not": 10,
+      "agreement": 0.8276,
+      "kappa": 0.5532
+    },
+    "reader_b_versus_reader_zb": {
+      "photographs": 18,
+      "both_ok": 10,
+      "first_ok_second_not": 0,
+      "first_not_second_ok": 5,
+      "both_not": 3,
+      "agreement": 0.7222,
+      "kappa": 0.4
+    },
+    "reader_z_versus_reader_zb": {
+      "photographs": 63,
+      "both_ok": 51,
+      "first_ok_second_not": 5,
+      "first_not_second_ok": 2,
+      "both_not": 5,
+      "agreement": 0.8889,
+      "kappa": 0.5263
+    }
+  },
+  "photographs": 210,
+  "photographs_by_number_of_readings": {
+    "3": 107,
+    "4": 85,
+    "5": 18
+  },
+  "disputed_photographs": 39,
+  "unanimous_ok": 148,
+  "unanimous_not_ok": 23,
+  "no_error_seen": {
+    "first_check": {
+      "all": {
+        "photographs_read": {
+          "all": 210,
+          "0": 122,
+          "1": 88
+        },
+        "in_either_circle": {
+          "all": 177,
+          "0": 98,
+          "1": 79
+        },
+        "in_the_pupil_circle": {
+          "all": 186,
+          "0": 101,
+          "1": 85
+        },
+        "in_the_limbus_circle": {
+          "all": 197,
+          "0": 117,
+          "1": 80
+        }
+      },
+      "processable": {
+        "photographs_read": {
+          "all": 139,
+          "0": 73,
+          "1": 66
+        },
+        "in_either_circle": {
+          "all": 134,
+          "0": 71,
+          "1": 63
+        },
+        "in_the_pupil_circle": {
+          "all": 139,
+          "0": 73,
+          "1": 66
+        },
+        "in_the_limbus_circle": {
+          "all": 134,
+          "0": 71,
+          "1": 63
+        }
+      },
+      "curated": {
+        "photographs_read": {
+          "all": 97,
+          "0": 55,
+          "1": 42
+        },
+        "in_either_circle": {
+          "all": 93,
+          "0": 54,
+          "1": 39
+        },
+        "in_the_pupil_circle": {
+          "all": 97,
+          "0": 55,
+          "1": 42
+        },
+        "in_the_limbus_circle": {
+          "all": 93,
+          "0": 54,
+          "1": 39
+        }
+      }
+    },
+    "reader_a": {
+      "all": {
+        "photographs_read": {
+          "all": 210,
+          "0": 122,
+          "1": 88
+        },
+        "in_either_circle": {
+          "all": 168,
+          "0": 90,
+          "1": 78
+        },
+        "in_the_pupil_circle": {
+          "all": 186,
+          "0": 102,
+          "1": 84
+        },
+        "in_the_limbus_circle": {
+          "all": 181,
+          "0": 102,
+          "1": 79
+        }
+      },
+      "processable": {
+        "photographs_read": {
+          "all": 139,
+          "0": 73,
+          "1": 66
+        },
+        "in_either_circle": {
+          "all": 128,
+          "0": 66,
+          "1": 62
+        },
+        "in_the_pupil_circle": {
+          "all": 137,
+          "0": 71,
+          "1": 66
+        },
+        "in_the_limbus_circle": {
+          "all": 129,
+          "0": 67,
+          "1": 62
+        }
+      },
+      "curated": {
+        "photographs_read": {
+          "all": 97,
+          "0": 55,
+          "1": 42
+        },
+        "in_either_circle": {
+          "all": 90,
+          "0": 50,
+          "1": 40
+        },
+        "in_the_pupil_circle": {
+          "all": 96,
+          "0": 54,
+          "1": 42
+        },
+        "in_the_limbus_circle": {
+          "all": 91,
+          "0": 51,
+          "1": 40
+        }
+      }
+    },
+    "reader_b": {
+      "all": {
+        "photographs_read": {
+          "all": 58,
+          "0": 40,
+          "1": 18
+        },
+        "in_either_circle": {
+          "all": 41,
+          "0": 28,
+          "1": 13
+        },
+        "in_the_pupil_circle": {
+          "all": 52,
+          "0": 35,
+          "1": 17
+        },
+        "in_the_limbus_circle": {
+          "all": 43,
+          "0": 29,
+          "1": 14
+        }
+      },
+      "processable": {
+        "photographs_read": {
+          "all": 34,
+          "0": 23,
+          "1": 11
+        },
+        "in_either_circle": {
+          "all": 29,
+          "0": 19,
+          "1": 10
+        },
+        "in_the_pupil_circle": {
+          "all": 34,
+          "0": 23,
+          "1": 11
+        },
+        "in_the_limbus_circle": {
+          "all": 29,
+          "0": 19,
+          "1": 10
+        }
+      },
+      "curated": {
+        "photographs_read": {
+          "all": 22,
+          "0": 18,
+          "1": 4
+        },
+        "in_either_circle": {
+          "all": 19,
+          "0": 15,
+          "1": 4
+        },
+        "in_the_pupil_circle": {
+          "all": 22,
+          "0": 18,
+          "1": 4
+        },
+        "in_the_limbus_circle": {
+          "all": 19,
+          "0": 15,
+          "1": 4
+        }
+      }
+    },
+    "reader_z": {
+      "all": {
+        "photographs_read": {
+          "all": 210,
+          "0": 122,
+          "1": 88
+        },
+        "in_either_circle": {
+          "all": 173,
+          "0": 91,
+          "1": 82
+        },
+        "in_the_pupil_circle": {
+          "all": 188,
+          "0": 103,
+          "1": 85
+        },
+        "in_the_limbus_circle": {
+          "all": 184,
+          "0": 100,
+          "1": 84
+        }
+      },
+      "processable": {
+        "photographs_read": {
+          "all": 139,
+          "0": 73,
+          "1": 66
+        },
+        "in_either_circle": {
+          "all": 132,
+          "0": 67,
+          "1": 65
+        },
+        "in_the_pupil_circle": {
+          "all": 138,
+          "0": 72,
+          "1": 66
+        },
+        "in_the_limbus_circle": {
+          "all": 132,
+          "0": 67,
+          "1": 65
+        }
+      },
+      "curated": {
+        "photographs_read": {
+          "all": 97,
+          "0": 55,
+          "1": 42
+        },
+        "in_either_circle": {
+          "all": 90,
+          "0": 49,
+          "1": 41
+        },
+        "in_the_pupil_circle": {
+          "all": 96,
+          "0": 54,
+          "1": 42
+        },
+        "in_the_limbus_circle": {
+          "all": 90,
+          "0": 49,
+          "1": 41
+        }
+      }
+    },
+    "reader_zb": {
+      "all": {
+        "photographs_read": {
+          "all": 63,
+          "0": 31,
+          "1": 32
+        },
+        "in_either_circle": {
+          "all": 53,
+          "0": 25,
+          "1": 28
+        },
+        "in_the_pupil_circle": {
+          "all": 58,
+          "0": 27,
+          "1": 31
+        },
+        "in_the_limbus_circle": {
+          "all": 53,
+          "0": 25,
+          "1": 28
+        }
+      },
+      "processable": {
+        "photographs_read": {
+          "all": 44,
+          "0": 19,
+          "1": 25
+        },
+        "in_either_circle": {
+          "all": 43,
+          "0": 19,
+          "1": 24
+        },
+        "in_the_pupil_circle": {
+          "all": 44,
+          "0": 19,
+          "1": 25
+        },
+        "in_the_limbus_circle": {
+          "all": 43,
+          "0": 19,
+          "1": 24
+        }
+      },
+      "curated": {
+        "photographs_read": {
+          "all": 25,
+          "0": 13,
+          "1": 12
+        },
+        "in_either_circle": {
+          "all": 24,
+          "0": 13,
+          "1": 11
+        },
+        "in_the_pupil_circle": {
+          "all": 25,
+          "0": 13,
+          "1": 12
+        },
+        "in_the_limbus_circle": {
+          "all": 24,
+          "0": 13,
+          "1": 11
+        }
+      }
+    }
+  },
+  "no_error_seen_in_any_complete_reading": {
+    "readings": [
+      "first_check",
+      "reader_a",
+      "reader_z"
+    ],
+    "all": {
+      "all": 155,
+      "0": 80,
+      "1": 75
+    },
+    "processable": {
+      "all": 122,
+      "0": 61,
+      "1": 61
+    },
+    "curated": {
+      "all": 84,
+      "0": 45,
+      "1": 39
+    }
+  }
+}

@@ -7,9 +7,9 @@
     "1": 88
   },
   "photographs_with_reference": {
-    "all": 177,
-    "0": 98,
-    "1": 79
+    "all": 173,
+    "0": 91,
+    "1": 82
   },
   "located": {
     "all": 210,
@@ -27,9 +27,9 @@
     "1": 1
   },
   "accepted_without_reference": {
-    "all": 31,
-    "0": 22,
-    "1": 9
+    "all": 35,
+    "0": 29,
+    "1": 6
   },
   "right_among_accepted": 0.0104,
   "right_among_all": 0.0095,
@@ -39,21 +39,29 @@
     "1": 1
   },
   "agreement_located_with_reference": {
-    "photographs": 177,
-    "limbus_radius_within_10_percent": 0.0565,
-    "limbus_centre_within_10_percent": 0.096,
-    "pupil_radius_within_10_percent": 0.1751,
-    "pupil_centre_within_10_percent": 0.0904,
-    "all_four_within_10_percent": 0.0113,
-    "all_four_count": 2
+    "photographs": 173,
+    "limbus_radius_within_10_percent": 0.0578,
+    "limbus_centre_within_10_percent": 0.0809,
+    "pupil_radius_within_10_percent": 0.1618,
+    "pupil_centre_within_10_percent": 0.0867,
+    "all_four_within_10_percent": 0.0116,
+    "all_four_count": 2,
+    "pupil_within_10_percent_count": 14,
+    "pupil_beyond_25_percent_count": 120,
+    "limbus_beyond_25_percent_count": 163,
+    "any_beyond_25_percent_count": 163
   },
   "agreement_accepted_with_reference": {
-    "photographs": 161,
-    "limbus_radius_within_10_percent": 0.0621,
-    "limbus_centre_within_10_percent": 0.1056,
-    "pupil_radius_within_10_percent": 0.1863,
-    "pupil_centre_within_10_percent": 0.0994,
-    "all_four_within_10_percent": 0.0124,
-    "all_four_count": 2
+    "photographs": 157,
+    "limbus_radius_within_10_percent": 0.0637,
+    "limbus_centre_within_10_percent": 0.0892,
+    "pupil_radius_within_10_percent": 0.172,
+    "pupil_centre_within_10_percent": 0.0955,
+    "all_four_within_10_percent": 0.0127,
+    "all_four_count": 2,
+    "pupil_within_10_percent_count": 14,
+    "pupil_beyond_25_percent_count": 105,
+    "limbus_beyond_25_percent_count": 147,
+    "any_beyond_25_percent_count": 147
   }
 }

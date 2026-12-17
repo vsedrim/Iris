@@ -11,8 +11,8 @@ dezembro de 2026. Ele responde a duas perguntas:
 
 | Pergunta | O que foi medido |
 |---|---|
-| O software como estava funciona nessas fotos? | Não. Ele aceitava 192 das 210 fotos e, das 161 que podem ser conferidas, só 2 tinham a pupila e a íris no lugar certo. |
-| O problema é a qualidade das fotos? | Só em parte. O que derrubava o software era o tipo de câmera (o reflexo do anel de LED em cima da pupila), e isso foi resolvido no código: o segmentador novo acerta 177 das 210 fotos e 134 das 139 que aprova. A qualidade propriamente dita (clarão, pouco contraste, íris cortada) é o que a curadoria mede. |
+| O software como estava funciona nessas fotos? | Não. Ele aprovava 192 das 210 fotos, mas marcava outra coisa: nas 157 em que dá para comparar, só 2 coincidem com os círculos do segmentador novo, e em 147 um dos círculos difere em mais de 25% do raio da íris. |
+| O problema é a qualidade das fotos? | Só em parte. O que derrubava o software era o tipo de câmera (o reflexo do anel de LED em cima da pupila), e o segmentador novo foi escrito para ela. Numa leitura por IA dos círculos, feita às cegas, não se viu erro em 132 das 139 fotos que ele aprova. Essa leitura aponta a maior parte dos erros de pupila plantados de propósito (10 de 12), mas menos da metade dos erros no contorno da íris (11 de 24). Pela regra fixada antes, isso não valida a segmentação: o número é uma contagem de fotos sem erro visto, não uma taxa de acerto, e nenhuma pessoa revisou as fotos (Seção 3). A qualidade propriamente dita (clarão, pouco contraste, íris cortada) é o que a curadoria mede. |
 | É possível fazer a curadoria? | Sim, e ela ficou automática (`iris-dm2 curate`): 97 das 210 fotos (46%), de 75 das 101 pessoas, atendem a todos os requisitos. Cada foto excluída sai com o motivo. |
 | Dá para separar DM2 de controle com essas fotos? | Não com o que esta base permite concluir. Os descritores da íris ficam entre 0,58 e 0,70 de acurácia, mas um modelo que só vê a exposição da foto chega a 0,72–0,75, e a regra “foto clara = DM2” acerta 0,76–0,80. Entre fotos de mesmo aspecto, a acurácia balanceada fica em torno do acaso (0,43 a 0,51). A acurácia mede como cada grupo foi fotografado, não a íris. |
 
@@ -47,10 +47,17 @@ Três fatos da base condicionam tudo o que vem depois:
 
 O segmentador do commit `0efbcc8` foi aplicado às 210 fotos sem nenhuma mudança
 (`measure_committed_segmenter.py`). Ele devolveu círculos para todas e aprovou 192 no seu controle
-de qualidade. Dessas, 161 podem ser conferidas contra a referência da Seção 3, e em 2 a pupila e a
-íris estão no lugar certo. Nas outras, a “pupila” é o reflexo do iluminador ou uma mancha escura
-qualquer, e a faixa normalizada que sai dali não contém a íris. Classificar essas faixas não
-testaria nada, então nenhuma avaliação de classificação foi feita com esse segmentador.
+de qualidade. Em 157 dessas a comparação é possível, porque a leitura da Seção 3 não viu erro nos
+círculos do segmentador novo. Os dois segmentadores coincidem em 2 delas, e a pupila coincide em 14.
+Em 147, um dos círculos do segmentador anterior difere em mais de 25% do raio da íris, tamanho de
+erro que essa leitura enxerga na pupila e, em três de cada quatro casos, no contorno da íris.
+
+Numa amostra aleatória de 12 dessas 157 fotos, olhada com os círculos desenhados (também por IA),
+10 tinham círculos pequenos sobre um pedaço da pupila ou da borda dela, muitas vezes no ponto em
+que o reflexo do anel a cruza; uma tinha a pupila marcada e o círculo da íris sobre o colarete; e
+uma tinha a pupila e a íris marcadas. Nesses círculos pequenos, a faixa normalizada não contém a
+íris, ou contém só a parte interna dela. Classificar essas faixas não testaria nada, então nenhuma
+avaliação de classificação foi feita com esse segmentador.
 
 ## 3. Por que falhava e o que mudou
 
@@ -76,22 +83,60 @@ informado como 0,25 a 0,42 do lado maior (`--iris-radius-range 0.25 0.42`).
 
 ![Segmentação antes e depois](figures/fig2_segmentacao_antes_depois.png)
 
-| Conferência das 210 fotos | Controle | DM2 relatado | Total |
+| Fotos sem erro visto na leitura por IA dos círculos | Controle | DM2 relatado | Total |
 |---|---|---|---|
-| Pupila e íris no lugar certo, antes do controle de qualidade | 98 de 122 | 79 de 88 | 177 de 210 (84%) |
-| Aprovadas pelo controle de qualidade (“processáveis”) | 73 | 66 | 139 |
-| Aprovadas e certas | 71 | 63 | 134 (96%) |
-| Aprovadas em todos os requisitos (“curadas”) | 55 | 42 | 97 |
-| Curadas e certas | 54 | 39 | 93 (96%) |
+| Nas 210 fotos, antes do controle de qualidade | 91 de 122 | 82 de 88 | 173 de 210 |
+| Nas aprovadas pelo controle de qualidade (“processáveis”) | 67 de 73 | 65 de 66 | 132 de 139 |
+| Nas aprovadas em todos os requisitos (“curadas”) | 49 de 55 | 41 de 42 | 90 de 97 |
 
-**Como a conferência foi feita, e o que ela não é.** Os círculos do segmentador novo foram
-desenhados sobre cada uma das 210 fotos e conferidos um a um, com assistência de IA (GitHub
-Copilot), em folhas de sobreposição que ficam fora do repositório. Não é anotação de especialista,
-não houve segundo avaliador e ainda falta a revisão de uma amostra por uma pessoa. A referência
-usada nas auditorias são os círculos do segmentador novo nas 177 fotos dadas como certas; para o
-segmentador novo, portanto, a auditoria apenas repete a conferência visual, e a comparação que ela
-acrescenta é a do segmentador anterior. “Certo” quer dizer centro e raio da pupila e da íris a até
-10% do raio da íris.
+Esses números contam as fotos em que a leitura não viu erro. Eles não são taxas de acerto, pelo
+que segue.
+
+### Como a conferência foi feita, e o que ela não é
+
+Toda a conferência da segmentação é leitura por IA (GitHub Copilot) de folhas em que os círculos
+aparecem desenhados sobre as fotos. As folhas ficam fora do repositório. Não há anotação de
+especialista, e nenhuma pessoa revisou as fotos.
+
+Para medir quanto essa leitura enxerga, ela foi refeita às cegas com `visual_review.py`. Os quadros
+aparecem em ordem aleatória, com código anônimo e sem o grupo. Entre eles há cópias de fotos em que
+um dos círculos foi deslocado ou redimensionado de propósito, em 15% ou em 25% do raio da íris, e
+o leitor não sabe quais são. A fração desses erros plantados que ele aponta, indicando o círculo
+alterado, é a sensibilidade medida da leitura. A regra, escrita antes da leitura ampliada, pedia
+75% em cada círculo para que os vereditos valessem como conferência.
+
+| Leitura | Fotos lidas | Sem erro visto | Erros plantados apontados na pupila | No contorno da íris |
+|---|---|---|---|---|
+| Primeira conferência, foto inteira, sem erros plantados | 210 | 177 | não medido | não medido |
+| Releitura às cegas, foto inteira | 210 | 168 | 12 de 16 | 3 de 16 |
+| Releitura às cegas, foto inteira, por subagentes de IA em contexto separado (amostra) | 58 | 41 | 5 de 6 | 4 de 8 |
+| Releitura às cegas, ampliada em torno da íris | 210 | 173 | 10 de 12 | 11 de 24 |
+| Releitura às cegas, ampliada, por subagentes de IA em contexto separado (amostra) | 63 | 53 | 3 de 3 | 1 de 6 |
+
+Na leitura ampliada, a pupila passou do mínimo: foram apontados os 6 erros de 25% e 4 dos 6 de
+15%. O contorno da íris não passou. A leitura apontou 2 dos 12 erros de 15% e 9 dos 12 de 25%, e o
+deslocamento vertical do contorno foi o mais difícil de ver (4 de 10), porque as pálpebras cobrem o
+alto e o baixo da íris. Nenhuma das leituras chegou a 75% no contorno.
+
+O que isso permite dizer:
+
+- A regra não foi cumprida, então a leitura por IA **não valida** a segmentação. O critério do
+  estudo, centro e raio da pupila e da íris a até 10% do raio da íris, não está conferido.
+- Uma foto sem erro visto ainda pode ter erro. Pelas contagens acima, um erro de 15% no contorno
+  da íris passa quase sempre e um de 25%, uma vez em quatro; na pupila, passa um em cada três erros
+  de 15%. São frações de 6 a 12 casos, portanto grosseiras.
+- As três leituras completas concordam, duas a duas, em 89% a 91% das fotos (kappa de 0,62 a
+  0,70). Em 155 das 210 fotos nenhuma delas viu erro (122 das processáveis e 84 das curadas).
+- A leitura ampliada marcou 31 das 122 fotos de controle e 6 das 88 de DM2 relatado, por erro
+  visto ou por não dar para julgar. É outra face da diferença de aquisição entre os grupos
+  (Seção 6).
+
+A referência usada nas auditorias são os círculos do segmentador novo nas 173 fotos em que a
+leitura ampliada não viu erro. Para o segmentador novo, portanto, a auditoria só repete essa
+leitura. O que ela acrescenta é a comparação com o segmentador anterior (Seção 2).
+
+Falta a revisão por uma pessoa. As folhas saem de um comando (Seção 10), e a mesma pontuação mede
+a sensibilidade de quem as ler.
 
 ## 4. Curadoria: quais fotos atendem aos requisitos do software
 
@@ -233,13 +278,15 @@ Para saber se o segmentador serve fora desta câmera, ele foi aplicado, com a fa
 às 323 fotos originais da base Farabi, que têm uma referência de geometria independente (a mesma
 usada na IC2). Ele acerta os quatro critérios em 226 das 319 fotos com referência (71%) e em 214
 das 246 fotos aprovadas que têm referência (87%). O localizador da IC2, feito para aquelas fotos,
-acerta 87% e 97%. O segmentador novo resolve a câmera de anel de LED e não substitui o da IC2 nas
+acerta 87% e 97%. O segmentador novo foi feito para a câmera de anel de LED e não substitui o da IC2 nas
 fotos da base Farabi.
 
 ## 8. Limites
 
-- A conferência da segmentação foi visual e assistida por IA, sem anotação de especialista nem
-  segundo avaliador (Seção 3).
+- A conferência da segmentação é leitura por IA, sem anotação de especialista e sem revisão por
+  uma pessoa. Medida com erros plantados, ela não valida o contorno da íris (Seção 3). As faixas
+  normalizadas e os descritores dependem desse contorno: onde ele estiver errado, os descritores
+  “da íris” medem em parte outra coisa.
 - O diagnóstico não foi verificado, não há idade nem data, e o grupo DM2 não tem homens.
 - 139 fotos de 85 pessoas e 97 fotos de 75 pessoas são amostras pequenas; os intervalos por pessoa
   têm perto de 20 pontos de largura.
@@ -311,10 +358,10 @@ python studies\iridografias\summary_tables.py
 python studies\iridografias\make_figures.py
 ```
 
-Dois arquivos locais não saem de nenhum comando acima, porque dependem de leitura humana ou das
-planilhas: `sex.csv` (colunas `sample_id` e `sex`, com `F` ou `M`, copiado das planilhas) e
+Dois arquivos locais não saem de nenhum comando acima, porque dependem das planilhas ou da leitura
+dos círculos: `sex.csv` (colunas `sample_id` e `sex`, com `F` ou `M`, copiado das planilhas) e
 `reference_geometry.csv` (colunas `sample_id`, `pupil_x`, `pupil_y`, `pupil_radius`, `iris_x`,
-`iris_y`, `iris_radius`, com os círculos das fotos dadas como certas na conferência). As auditorias
+`iris_y`, `iris_radius`, com os círculos das fotos em que a leitura não viu erro). As auditorias
 usam o segundo:
 
 ```powershell
@@ -323,12 +370,36 @@ python studies\iridografias\audit_segmentation.py --measured <s>\all\prepared\se
   --output studies\iridografias\results\segmentation_audit_current.json
 ```
 
+A leitura dos círculos, por IA ou por uma pessoa, usa `visual_review.py`. O primeiro comando
+desenha as folhas e guarda a chave; os erros plantados entram só nas fotos de `--reference`,
+aquelas em que uma leitura anterior não viu erro. O
+leitor preenche `answers_template.csv` com `ok`, `pupil`, `limbus`, `both` ou `unsure` em cada
+quadro, sem ver a chave, e o segundo comando conta. Folhas, chave e respostas ficam fora do
+repositório. O arquivo publicado junta as quatro leituras às cegas (`--key` e `--answers`
+repetidos, um par por leitor) e a primeira conferência (`--first-pass`).
+
+```powershell
+# 210 fotos mais 36 cópias com um círculo alterado, ampliadas em torno da íris
+python studies\iridografias\visual_review.py sheets --manifest <s>\manifest.csv `
+  --circles <s>\curation\quality.csv --reference <s>\reference_geometry.csv `
+  --reader Z --seed 31 --planted 36 --zoom 1.45 --tile 512 512 --jpeg 85 `
+  --planted-kinds limbus_radius limbus_centre limbus_radius limbus_centre pupil_radius pupil_centre `
+  --output <s>\folhas --key <s>\chaves\reader_z.csv
+
+python studies\iridografias\visual_review.py score --key <s>\chaves\reader_z.csv `
+  --answers <s>\folhas\answers_template.csv --manifest <s>\manifest.csv `
+  --subset processable <s>\all\prepared\segmentation.csv accepted `
+  --subset curated <s>\curation\quality.csv usable `
+  --output studies\iridografias\results\visual_check_review.json
+```
+
 ## Arquivos
 
 | Arquivo em `results/` | Conteúdo |
 |---|---|
 | `dataset_summary.json` | Contagens do que chegou, arquivos repetidos e pastas unidas |
-| `segmentation_audit_committed.json`, `_current.json`, `_curated.json` | Concordância com a referência: segmentador anterior, novo com o controle de qualidade, novo com todos os requisitos |
+| `segmentation_audit_committed.json`, `_current.json`, `_curated.json` | Concordância com os círculos em que a leitura não viu erro: segmentador anterior, novo com o controle de qualidade, novo com todos os requisitos |
+| `visual_check_review.json` | Leituras dos círculos: erros plantados apontados, fotos sem erro visto por grupo e por conjunto, concordância entre leituras |
 | `farabi_segmentation_audit.json` | O segmentador novo na base Farabi |
 | `curation_summary.json` | Requisitos, limites e contagens da curadoria por grupo |
 | `processable_*`, `curated_*` | Métricas por modelo, conjunto de descritores e variante fotométrica; intervalos por pessoa |

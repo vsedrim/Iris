@@ -87,8 +87,9 @@ metade do peso. Vence o candidato com a melhor evidência conjunta. Os contornos
 em 720 ângulos onde a borda é legível; nos demais vale o círculo.
 
 A qualidade é `0,30 × min(degrau do limbo / 6, degrau da pupila / 10)`, em níveis de cinza da cópia
-de trabalho. Os dois divisores foram escolhidos na conferência visual das 210 fotografias do estudo
-`studies/iridografias`, e a concordância com uma referência independente foi medida na base
+de trabalho. Os dois divisores foram escolhidos na primeira conferência visual das 210 fotografias
+do estudo `studies/iridografias`, uma leitura por IA que, medida depois com erros plantados, não
+valida o contorno da íris. A concordância com uma referência independente foi medida na base
 anterior; os números estão naquele estudo.
 
 A curadoria (`iris_dm2.quality`) acrescenta requisitos sobre o anel da íris: no máximo 20% lavado

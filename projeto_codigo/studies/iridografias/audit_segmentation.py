@@ -5,7 +5,10 @@ of ``curate`` or the output of ``measure_committed_segmenter.py``) and ``--refer
 circles of the photographs whose geometry was checked, with the same six columns.
 
 A photograph agrees with the reference when the radius error and the centre error of both
-circles are each within 10% of the reference iris radius. Only counts are written.
+circles are each within 10% of the reference iris radius. The photographs in which a circle is
+off by more than 25% are counted too: errors of that size are the ones the blind reading of
+``visual_review.py`` finds most often, so that count does not lean on what the reading cannot
+see. Only counts are written.
 """
 
 from __future__ import annotations
@@ -18,6 +21,7 @@ import numpy as np
 import pandas as pd
 
 TOLERANCE = 0.10
+GROSS = 0.25
 CIRCLE_COLUMNS = ["pupil_x", "pupil_y", "pupil_radius", "iris_x", "iris_y", "iris_radius"]
 CRITERIA = ("limbus_radius", "limbus_centre", "pupil_radius", "pupil_centre")
 
@@ -50,6 +54,17 @@ def agreement(table: pd.DataFrame) -> dict[str, object]:
         summary[f"{criterion}_within_10_percent"] = round(float(within[criterion].mean()), 4)
     summary["all_four_within_10_percent"] = round(float(within.all(axis=1).mean()), 4)
     summary["all_four_count"] = int(within.all(axis=1).sum())
+    summary["pupil_within_10_percent_count"] = int(
+        (within["pupil_radius"] & within["pupil_centre"]).sum()
+    )
+    beyond = table[list(CRITERIA)] > GROSS
+    summary["pupil_beyond_25_percent_count"] = int(
+        (beyond["pupil_radius"] | beyond["pupil_centre"]).sum()
+    )
+    summary["limbus_beyond_25_percent_count"] = int(
+        (beyond["limbus_radius"] | beyond["limbus_centre"]).sum()
+    )
+    summary["any_beyond_25_percent_count"] = int(beyond.any(axis=1).sum())
     return summary
 
 

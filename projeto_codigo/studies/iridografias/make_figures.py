@@ -149,45 +149,62 @@ def figure_illustration() -> None:
 
 
 # ------------------------------------------------------------------------------ segmentation
-def segmentation_counts(audit: dict, reference_from_this_method: bool) -> dict[str, int]:
-    """Accepted photographs that are right, wrong or cannot be checked.
+REVIEW_READER = "reader_z"  # the zoomed blind reading of visual_review.py
+REQUIRED_DETECTION = 0.75  # share of planted errors per circle, fixed before that reading
 
-    The reference circles exist for the photographs in which the new segmenter was judged
-    right. For the new segmenter, an accepted photograph without reference is therefore one
-    judged wrong; for any other method it is one that cannot be checked automatically.
+
+def segmentation_counts(audit: dict, reference_from_this_method: bool) -> dict[str, int]:
+    """Accepted photographs that agree with the reference, differ from it or have none.
+
+    The reference circles are those of the new segmenter in the photographs in which the
+    blind reading saw no error. For the new segmenter, an accepted photograph without
+    reference is therefore one in which the reading saw an error; for any other method it is
+    one that cannot be compared.
     """
     accepted = audit["accepted"]["all"]
-    right = audit["accepted_and_right"]["all"]
+    agrees = audit["accepted_and_right"]["all"]
     unchecked = 0 if reference_from_this_method else audit["accepted_without_reference"]["all"]
     return {
-        "right": right,
-        "wrong": accepted - right - unchecked,
+        "agrees": agrees,
+        "differs": accepted - agrees - unchecked,
         "unchecked": unchecked,
         "rejected": audit["photographs"]["all"] - accepted,
     }
 
 
-def right_share(counts: dict[str, int]) -> float:
-    return counts["right"] / (counts["right"] + counts["wrong"])
+def planted_found(review: dict, circle: str) -> tuple[int, int, str]:
+    """Planted errors in one circle that the blind reading named, in total and by size."""
+    sizes = review["readers"][REVIEW_READER]["planted_errors"]["by_circle_and_size"][circle]
+    found = sum(cell["naming_the_changed_circle"] for cell in sizes.values())
+    planted = sum(cell["planted"] for cell in sizes.values())
+    detail = " · ".join(
+        f"erro de {percent(float(size))}: {cell['naming_the_changed_circle']} de {cell['planted']}"
+        for size, cell in sizes.items()
+    )
+    return found, planted, detail
 
 
 def figure_segmentation() -> None:
     old = load("segmentation_audit_committed.json")
     new = load("segmentation_audit_current.json")
-    if not old or not new:
+    review = load("visual_check_review.json")
+    if not old or not new or not review:
         return
-    figure, axis = plt.subplots(figsize=(12, 3.6))
+    figure, (axis, side) = plt.subplots(
+        1, 2, figsize=(15, 3.9), gridspec_kw={"width_ratios": [2.2, 1], "wspace": 0.38}
+    )
     rows = (
-        ("Segmentador anterior\n(commit 0efbcc8)", segmentation_counts(old, False)),
-        ("Segmentador novo", segmentation_counts(new, True)),
+        ("Segmentador anterior\n(commit 0efbcc8)", segmentation_counts(old, False),
+         "coincidem com\no novo"),
+        ("Segmentador novo", segmentation_counts(new, True), "sem erro visto"),
     )
     segments = (
-        ("right", TEAL, "aceitas e certas"),
-        ("wrong", CORAL, "aceitas e erradas"),
-        ("unchecked", "#F0B8A8", "aceitas, sem referência para conferir"),
+        ("agrees", TEAL, "aprovadas, sem erro visto"),
+        ("differs", CORAL, "aprovadas, com erro visto"),
+        ("unchecked", "#F0B8A8", "aprovadas, sem círculos lidos para comparar"),
         ("rejected", MIST, "rejeitadas pelo controle de qualidade"),
     )
-    for position, (_, counts) in enumerate(rows):
+    for position, (_, counts, what) in enumerate(rows):
         left = 0
         for key, color, name in segments:
             value = counts[key]
@@ -197,21 +214,45 @@ def figure_segmentation() -> None:
                 axis.text(left + value / 2, position, str(value), ha="center", va="center",
                           color="white" if color in (TEAL, CORAL) else INK, fontweight="bold")
             left += value
-        share = right_share(counts)
-        axis.text(left + 4, position, f"{percent(share)} certas\nentre as conferidas",
+        compared = counts["agrees"] + counts["differs"]
+        axis.text(left + 4, position, f"{counts['agrees']} de {compared}\n{what}",
                   va="center", fontsize=13, fontweight="bold",
-                  color=TEAL if share > 0.5 else CORAL)
-    axis.set_yticks(range(len(rows)), [label for label, _ in rows], fontsize=12)
+                  color=TEAL if 2 * counts["agrees"] > compared else CORAL)
+    axis.set_yticks(range(len(rows)), [label for label, _, _ in rows], fontsize=12)
     axis.invert_yaxis()
     axis.set_xlim(0, 272)
     axis.set_xlabel("fotografias (210 no total)")
     axis.spines["left"].set_visible(False)
     axis.tick_params(axis="y", length=0)
     axis.legend(ncol=2, frameon=False, loc="upper left", bbox_to_anchor=(0, -0.28))
-    title(figure, "A segmentação passou a acertar onde está o olho",
-          "Pupila e íris a até 10% do raio da íris dos círculos conferidos visualmente "
-          "(conferência assistida por IA, sem anotação de especialista).")
-    figure.subplots_adjust(top=0.80)
+
+    circles = (("pupil", "Pupila"), ("limbus", "Contorno\nda íris"))
+    for position, (circle, _) in enumerate(circles):
+        found, planted, detail = planted_found(review, circle)
+        enough = found / planted >= REQUIRED_DETECTION
+        side.barh(position, 1.0, color=PAPER, height=0.5)
+        side.barh(position, found / planted, color=TEAL if enough else CORAL, height=0.5)
+        side.text(1.04, position, f"{found} de {planted}", va="center", fontsize=13,
+                  fontweight="bold", color=TEAL if enough else CORAL)
+        side.text(0.0, position + 0.4, detail, va="center", fontsize=9.5, color=SLATE)
+        side.plot([REQUIRED_DETECTION] * 2, [position - 0.31, position + 0.31], color=INK,
+                  linestyle="--", linewidth=1.3)
+    side.set_xlabel(f"tracejado: mínimo de {percent(REQUIRED_DETECTION)}, fixado antes da leitura",
+                    fontsize=9.5)
+    side.set_yticks(range(len(circles)), [label for _, label in circles], fontsize=12)
+    side.set_ylim(1.62, -0.45)
+    side.set_xlim(0, 1.32)
+    side.set_xticks([0, 0.5, 1.0], ["0", "50%", "100%"])
+    side.spines["left"].set_visible(False)
+    side.tick_params(axis="y", length=0)
+    side.set_title("Quanto essa leitura enxerga: erros plantados\nde propósito que ela apontou",
+                   loc="left", fontsize=11.5, color=INK, pad=10)
+    title(figure, "Segmentação antes e depois, pela leitura por IA dos círculos",
+          "Leitura às cegas, ampliada, feita por IA e sem revisão de uma pessoa. No segmentador "
+          "anterior, “sem erro visto” quer dizer que ele coincide\n(a até 10% do raio da íris) "
+          "com os círculos do novo em que a leitura não viu erro; “com erro visto”, que não "
+          "coincide. O contorno da íris não ficou validado.")
+    figure.subplots_adjust(top=0.74)
     figure.savefig(FIGURES / "fig2_segmentacao_antes_depois.png")
     plt.close(figure)
 
@@ -475,20 +516,19 @@ def figure_look() -> None:
 
 # ------------------------------------------------------------------------------ headline card
 def figure_summary() -> None:
-    old = load("segmentation_audit_committed.json")
     new = load("segmentation_audit_current.json")
     curation = load("curation_summary.json")
     overview = load("processable_overview.json")
     controls = load("controls_processable.json")
-    if not all((old, new, curation, overview, controls)):
+    if not all((new, curation, overview, controls)):
         return
     iris = max(row[1] for row in spread(overview["original"], FEATURE_SETS))
     floor = max(row[1] for row in spread(controls["controls"]["results"], CONTROL_SETS))
-    before = right_share(segmentation_counts(old, False))
-    after = right_share(segmentation_counts(new, True))
+    read = segmentation_counts(new, True)
     cards = (
-        (f"{percent(before)} → {percent(after)}",
-         "das fotos aceitas com pupila\ne íris no lugar certo", TEAL),
+        (f"{read['agrees']} de {read['agrees'] + read['differs']}",
+         "fotos aprovadas sem erro visto\nna leitura por IA (que não\nvalida o contorno da íris)",
+         INK),
         (f"{curation['usable']} de {curation['photographs']}",
          "fotos atendem a todos os\nrequisitos do software", TEAL),
         (decimal(iris), "acurácia do melhor conjunto\nde descritores da íris", INK),
