@@ -114,9 +114,10 @@ alterado, é a sensibilidade medida da leitura. A regra, escrita antes da leitur
 | Releitura às cegas, ampliada, por subagentes de IA em contexto separado (amostra) | 63 | 53 | 3 de 3 | 1 de 6 |
 
 Na leitura ampliada, a pupila passou do mínimo: foram apontados os 6 erros de 25% e 4 dos 6 de
-15%. O contorno da íris não passou. A leitura apontou 2 dos 12 erros de 15% e 9 dos 12 de 25%, e o
-deslocamento vertical do contorno foi o mais difícil de ver (4 de 10), porque as pálpebras cobrem o
-alto e o baixo da íris. Nenhuma das leituras chegou a 75% no contorno.
+15%. O contorno da íris não passou. A leitura apontou 2 dos 12 erros de 15% e 9 dos 12 de 25%
+(6 dos 12 erros de raio e 5 dos 12 de centro). Na maioria das fotos as pálpebras cobrem o alto e o
+baixo da íris, de modo que o contorno só pode ser julgado pelos arcos laterais. Nenhuma das
+leituras chegou a 75% no contorno.
 
 O que isso permite dizer:
 
@@ -128,8 +129,8 @@ O que isso permite dizer:
 - As três leituras completas concordam, duas a duas, em 89% a 91% das fotos (kappa de 0,62 a
   0,70). Em 155 das 210 fotos nenhuma delas viu erro (122 das processáveis e 84 das curadas).
 - A leitura ampliada marcou 31 das 122 fotos de controle e 6 das 88 de DM2 relatado, por erro
-  visto ou por não dar para julgar. É outra face da diferença de aquisição entre os grupos
-  (Seção 6).
+  visto ou por não dar para julgar. Os dois grupos não foram fotografados do mesmo jeito
+  (Seção 6), e a diferença aparece também aqui.
 
 A referência usada nas auditorias são os círculos do segmentador novo nas 173 fotos em que a
 leitura ampliada não viu erro. Para o segmentador novo, portanto, a auditoria só repete essa
